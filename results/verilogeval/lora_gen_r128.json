@@ -1,0 +1,22 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "tag": "lora_gen_r128",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.3767741935483871,
+ "pass_at_5": 0.4,
+ "compile_rate": 0.9161290322580645,
+ "hit_token_cap_rate": 0.011612903225806452,
+ "mean_completion_tokens": 166.19225806451612,
+ "failure_classes": {
+  "mismatch": 418,
+  "pass": 292,
+  "compile_error": 36,
+  "syntax_error": 14,
+  "empty": 10,
+  "zero_width": 5
+ },
+ "generation_wall_s": 95.00294971466064
+}

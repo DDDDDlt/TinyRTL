@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TinyRTL — final presentation</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; color: #1f2328; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+         counter-reset: slide; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 44px 64px 50px; page-break-after: always;
+           background: #fff; display: flex; flex-direction: column; counter-increment: slide; }
+  .slide:last-child { page-break-after: auto; }
+  .slide:not(.title)::after { content: counter(slide); position: absolute; right: 40px; bottom: 22px; font-size: 14px; color: #8c959f; }
+  h1 { font-size: 36px; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  p, li { font-size: 21px; line-height: 1.45; margin: 0; }
+  ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 10px; } li:last-child { margin-bottom: 0; }
+  .muted { color: #57606a; }
+  .small { font-size: 18px; }
+  .cols { display: flex; gap: 48px; align-items: center; }
+  b { font-weight: 700; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; }
+  .grey { background: #f4f5f7; border-radius: 12px; padding: 20px 24px; }
+
+  /* colours: small model = green, big model = orange, checker = blue */
+  .sm { color: #0b6e4f; } .bg { color: #b35c00; } .ck { color: #2f5d8a; }
+  .node { border: 2px solid #8c959f; border-radius: 10px; padding: 12px 14px; font-size: 18px; line-height: 1.3; text-align: center; background: #fff; }
+  .node.sm { border-color: #0b6e4f; background: #eef6f2; color: #1f2328; }
+  .node.bg { border-color: #b35c00; background: #fbf1e6; color: #1f2328; }
+  .node.ck { border-color: #2f5d8a; background: #edf3f9; color: #1f2328; }
+  .node.q  { border-style: dashed; }
+  .node b { display: block; margin-bottom: 2px; }
+  .arr { color: #8c959f; font-size: 26px; text-align: center; line-height: 1; }
+  .flow { display: flex; align-items: center; gap: 10px; }
+  .flow .node { flex: 1; }
+  .flow .arr { flex: 0 0 auto; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { font-size: 20px; padding: 12px 14px; text-align: left; border-bottom: 1px solid #d8dee4; }
+  th { color: #57606a; font-weight: 700; font-size: 17px; }
+  td.r, th.r { text-align: right; }
+  tr.hl td { background: #eef6f2; font-weight: 700; }
+  tr.dim td { color: #8c959f; }
+
+  .bars { display: grid; column-gap: 14px; row-gap: 16px; align-items: center; }
+  .track { position: relative; height: 30px; }
+  .bar { height: 30px; border-radius: 4px; background: #0b6e4f; }
+  .bar.lt { background: #9cc9b5; } .bar.or { background: #b35c00; } .bar.or2 { background: #dcb48c; } .bar.gy { background: #bfc6cd; }
+  .val { font-size: 18px; font-weight: 700; white-space: nowrap; }
+  .lab { font-size: 18px; line-height: 1.3; }
+
+  .stat .v { font-size: 64px; font-weight: 700; line-height: 1.05; }
+  .stat .l { font-size: 19px; color: #57606a; margin-top: 8px; line-height: 1.35; }
+  .ok { color: #1a7f37; font-weight: 700; } .no { color: #cf222e; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1 Title -->
+<section class="slide title" style="justify-content: center;">
+  <div style="font-size: 66px; font-weight: 700; letter-spacing: -1px;">TinyRTL</div>
+  <div style="font-size: 30px; margin-top: 18px; line-height: 1.4;">A small model writes the hardware code.<br>A big model helps only when the small one is unsure.</div>
+  <div style="font-size: 21px; margin-top: 36px;" class="muted">Liangtao Dai &nbsp;·&nbsp; CS 6501 AI Systems, Fall 2026</div>
+  <div class="cols" style="gap: 18px; margin-top: 70px;">
+    <div class="node sm" style="flex: 0 0 auto;"><b class="sm">small model</b>Qwen2.5-Coder 1.5B, trained by us</div>
+    <div class="node bg" style="flex: 0 0 auto;"><b class="bg">big model</b>Qwen2.5-Coder 14B</div>
+    <div class="node ck" style="flex: 0 0 auto;"><b class="ck">checker</b>Yosys formal equivalence</div>
+    <div class="node" style="flex: 0 0 auto;"><b>hardware</b>one RTX 4090 GPU, 24 GB</div>
+  </div>
+</section>
+
+<!-- 2 Background -->
+<section class="slide">
+  <h1>Background and motivation</h1>
+  <div class="body">
+    <div class="cols" style="gap: 48px; align-items: stretch;">
+      <div class="grey" style="flex: 1;">
+        <p style="font-size: 24px; margin-bottom: 14px;"><b>Background</b></p>
+        <ul>
+          <li>Chips are described in <b>RTL code</b> (Verilog). Writing it is slow, expert work.</li>
+          <li>LLMs can now write Verilog from an English spec.</li>
+          <li>Agents do better: write, compile, check, fix, so they <b>call the model many times</b> per task.</li>
+        </ul>
+      </div>
+      <div class="grey" style="flex: 1;">
+        <p style="font-size: 24px; margin-bottom: 14px;"><b>The problem</b></p>
+        <ul>
+          <li><b>Big models</b> are accurate but expensive, and many calls per task multiply the cost.</li>
+          <li>Chip designs are sensitive, so teams often want models <b>running on their own GPU</b>, not a cloud API.</li>
+          <li><b>Small models</b> are cheap but weak: a 1.5B model solves only 12% of tasks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="background:#eef6f2; border-radius:12px; padding:22px 26px;">
+      <p style="font-size: 24px;"><b>Our idea:</b> train a small model to do most of the work, and call a big model
+        <b>only when the small one is unsure</b>, all on one GPU.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2b Task and goal -->
+<section class="slide">
+  <h1>Task and goal</h1>
+  <div class="body">
+    <div class="cols" style="gap: 60px; align-items: stretch;">
+      <div style="flex: 0.9; display: flex; flex-direction: column; gap: 10px;">
+        <p class="muted small">Task: English spec → Verilog code → hardware</p>
+        <div class="node" style="text-align: left;"><b>Spec</b>"Build 8 D flip-flops, triggered by the rising edge of clk."</div>
+        <div class="arr">↓</div>
+        <div class="node" style="text-align: left; font-size: 17px;"><b style="font-family: 'DejaVu Sans'">Verilog code</b><span class="mono">always @(posedge clk)<br>&nbsp;&nbsp;q &lt;= d;</span></div>
+        <div class="arr">↓</div>
+        <div class="node" style="text-align: left;"><b>Hardware</b>8 flip-flops: q copies d at every clock edge</div>
+      </div>
+      <div style="flex: 1.1; display: flex; flex-direction: column; justify-content: center; gap: 30px;">
+        <p style="font-size: 28px; line-height: 1.35;"><b>Goal:</b> on one GPU, produce the most <b>correct</b> designs <b>per minute</b>.</p>
+        <div>
+          <p style="margin-bottom: 8px;">Two questions:</p>
+          <ul>
+            <li>Can a <span class="sm"><b>small model</b></span> (1.5B) write Verilog as well as a <span class="bg"><b>big model</b></span> (14B)?</li>
+            <li>How should the two models share one GPU?</li>
+          </ul>
+        </div>
+        <div class="grey">
+          <p class="small"><b>Benchmarks:</b> VerilogEval (155 tasks) and RTLLM (43 tasks)</p>
+          <p class="small"><b>Training data:</b> other datasets, not these two</p>
+          <p class="small"><b>Score:</b> % of tasks that pass the benchmark's official tests</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Overview -->
+<section class="slide">
+  <h1>Framework overview</h1>
+  <div class="body">
+    <svg viewBox="0 0 1152 500" width="1152" height="500" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker></defs><rect x="0" y="30" width="1152" height="150" rx="14" fill="#f6f8fa"/><text x="16" y="22" font-size="19" font-weight="bold" fill="#1f2328">Training (offline, once)</text><rect x="16" y="65" width="160" height="80" rx="10" fill="#ffffff" stroke="#8c959f" stroke-width="2"/><text x="96.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Training set</text><text x="96.0" y="122.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">spec + reference</text><line x1="178" y1="105" x2="206" y2="105" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="208" y="65" width="160" height="80" rx="10" fill="#ffffff" stroke="#8c959f" stroke-width="2"/><text x="288.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Teacher model</text><text x="288.0" y="122.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">writes answers</text><line x1="370" y1="105" x2="398" y2="105" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="400" y="65" width="160" height="80" rx="10" fill="#edf3f9" stroke="#2f5d8a" stroke-width="2"/><text x="480.0" y="89.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2f5d8a">Checker</text><text x="480.0" y="111.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">keeps only</text><text x="480.0" y="133.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">correct ones</text><line x1="562" y1="105" x2="590" y2="105" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="592" y="65" width="160" height="80" rx="10" fill="#eef6f2" stroke="#0b6e4f" stroke-width="2"/><text x="672.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b6e4f">Fine-tune</text><text x="672.0" y="122.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">the 1.5B</text><line x1="754" y1="105" x2="782" y2="105" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="784" y="65" width="160" height="80" rx="10" fill="#eef6f2" stroke="#0b6e4f" stroke-width="2"/><text x="864.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b6e4f">RL</text><text x="864.0" y="122.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">reward = checker</text><line x1="946" y1="105" x2="974" y2="105" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="976" y="65" width="160" height="80" rx="10" fill="#eef6f2" stroke="#0b6e4f" stroke-width="2"/><text x="1056.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b6e4f">Trained</text><text x="1056.0" y="122.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b6e4f">small model</text><rect x="0" y="240" width="1152" height="258" rx="14" fill="#f6f8fa"/><text x="1136" y="232" text-anchor="end" font-size="19" font-weight="bold" fill="#1f2328">Inference (each task, one GPU)</text><rect x="20" y="280" width="100" height="70" rx="10" fill="#ffffff" stroke="#8c959f" stroke-width="2"/><text x="70.0" y="310.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Spec</text><text x="70.0" y="332.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">English</text><line x1="122" y1="315" x2="148" y2="315" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="150" y="280" width="180" height="70" rx="10" fill="#eef6f2" stroke="#0b6e4f" stroke-width="2"/><text x="240.0" y="310.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#0b6e4f">Small model</text><text x="240.0" y="332.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">writes 5 versions</text><line x1="332" y1="315" x2="358" y2="315" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="360" y="280" width="200" height="70" rx="10" fill="#edf3f9" stroke="#2f5d8a" stroke-width="2"/><text x="460.0" y="299.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#2f5d8a">Checker</text><text x="460.0" y="321.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">groups versions</text><text x="460.0" y="343.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">by behavior</text><line x1="562" y1="315" x2="588" y2="315" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="590" y="280" width="170" height="70" rx="10" fill="#ffffff" stroke="#8c959f" stroke-width="2" stroke-dasharray="7 5"/><text x="675.0" y="321.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">All 5 agree?</text><line x1="762" y1="315" x2="958" y2="315" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><text x="860" y="305" text-anchor="middle" font-size="16" fill="#57606a">yes (61%)</text><line x1="675" y1="352" x2="675" y2="398" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><text x="690" y="381" font-size="16" fill="#57606a">no (39%)</text><rect x="520" y="400" width="330" height="76" rx="10" fill="#fbf1e6" stroke="#b35c00" stroke-width="2"/><text x="685.0" y="433.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#b35c00">Big model</text><text x="685.0" y="455.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">writes 2 more versions, judges</text><line x1="852" y1="438" x2="958" y2="438" stroke="#6e7781" stroke-width="2" marker-end="url(#ah)"/><rect x="960" y="280" width="176" height="196" rx="10" fill="#ffffff" stroke="#8c959f" stroke-width="2"/><text x="1048.0" y="362.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">Answer</text><text x="1048.0" y="384.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">Verilog code</text><text x="1048.0" y="406.0" text-anchor="middle" font-size="17" font-weight="normal" fill="#1f2328">→ hardware</text><path d="M1056,147 L1056,200 L240,200 L240,276" fill="none" stroke="#0b6e4f" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/></svg>
+  </div>
+</section>
+
+<!-- 4 Training -->
+<section class="slide">
+  <h1>Training: our 1.5B <span class="sm">small model</span> gets close to the 14B</h1>
+  <div class="body">
+    <div class="flow">
+      <div class="node"><b>Training set</b>spec + reference answer</div><div class="arr">→</div>
+      <div class="node"><b>Teacher model</b>(gpt-oss-20b) writes answers</div><div class="arr">→</div>
+      <div class="node ck"><b class="ck">Checker</b>keeps the correct ones</div><div class="arr">→</div>
+      <div class="node sm"><b class="sm">Fine-tune</b>the 1.5B on them</div><div class="arr">→</div>
+      <div class="node sm"><b class="sm">RL</b>reward = checker says correct</div>
+    </div>
+    <div class="cols" style="gap: 56px;">
+      <div style="flex: 1.4;">
+        <p class="muted small" style="margin-bottom: 14px;">% of tasks passed &nbsp;&nbsp;<span style="display:inline-block;width:13px;height:13px;background:#0b6e4f;border-radius:2px"></span> VerilogEval &nbsp;&nbsp;<span style="display:inline-block;width:13px;height:13px;background:#9cc9b5;border-radius:2px"></span> RTLLM</p>
+        <!-- 60% = full track -->
+        <div class="bars" style="grid-template-columns: 250px 1fr; row-gap: 18px;">
+          <div class="lab">1.5B before training</div>
+          <div><div class="track" style="margin-bottom:5px"><div class="bar" style="width:19.8%"></div><span class="val" style="position:absolute;left:calc(19.8% + 8px);top:4px">11.9</span></div>
+               <div class="track"><div class="bar lt" style="width:23.3%"></div><span class="val" style="position:absolute;left:calc(23.3% + 8px);top:4px">14.0</span></div></div>
+          <div class="lab">+ fine-tuning</div>
+          <div><div class="track" style="margin-bottom:5px"><div class="bar" style="width:62.8%"></div><span class="val" style="position:absolute;left:calc(62.8% + 8px);top:4px">37.7</span></div>
+               <div class="track"><div class="bar lt" style="width:58.2%"></div><span class="val" style="position:absolute;left:calc(58.2% + 8px);top:4px">34.9</span></div></div>
+          <div class="lab"><b>+ RL = our <span class="sm">small model</span></b></div>
+          <div><div class="track" style="margin-bottom:5px"><div class="bar" style="width:63.8%"></div><span class="val" style="position:absolute;left:calc(63.8% + 8px);top:4px">38.3</span></div>
+               <div class="track"><div class="bar lt" style="width:72.8%"></div><span class="val" style="position:absolute;left:calc(72.8% + 8px);top:4px">43.7</span></div></div>
+          <div class="lab"><span class="bg">big model</span> (14B), for reference</div>
+          <div><div class="track" style="margin-bottom:5px"><div class="bar or" style="width:65.3%"></div><span class="val" style="position:absolute;left:calc(65.3% + 8px);top:4px">39.2</span></div>
+               <div class="track"><div class="bar or2" style="width:90%"></div><span class="val" style="position:absolute;left:calc(90% + 8px);top:4px">54.0</span></div></div>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 22px;">
+        <div class="grey"><p class="small"><b class="ck">Checker</b> (Yosys + SAT solver): checks whether two designs behave the same, without test cases. It agrees with the official tests in almost all cases.</p></div>
+        <p>On VerilogEval the small model is now <b>close to the big model</b> (38.3 vs 39.2) at 1/9 the size.</p>
+        <p>On RTLLM it is still behind, so we <b>keep the big model as a helper</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Run-time loop -->
+<section class="slide">
+  <h1>Inference: the <span class="bg">big model</span> helps only when needed</h1>
+  <div class="body">
+    <div style="display: grid; grid-template-columns: 80px 30px 170px 30px 110px 30px 210px 30px 190px 56px 1fr; row-gap: 10px; align-items: center;">
+      <div class="node">Spec</div><div class="arr">→</div>
+      <div class="node sm">small model writes <b style="display:inline">5 versions</b></div><div class="arr">→</div>
+      <div class="node">compile</div><div class="arr">→</div>
+      <div class="node ck"><span class="ck"><b style="display:inline">checker</b></span> groups versions with the same behavior</div><div class="arr">→</div>
+      <div class="node q">all 5 in one group?</div>
+      <div class="arr"><span style="font-size: 16px;">yes</span><br>→</div>
+      <div class="node" style="text-align: left;"><b>Answer</b>that version</div>
+
+      <div style="grid-column: 9; text-align: center;" class="arr"><span style="font-size: 18px;">no</span> ↓</div>
+      <div style="grid-column: 10 / 12;"></div>
+
+      <div class="node bg" style="grid-column: 9;">big model writes 2 more versions</div>
+      <div class="arr" style="grid-column: 10;">→</div>
+      <div class="node bg" style="grid-column: 11; text-align: left;"><b>Answer</b>big model judges the groups, picks the winner</div>
+    </div>
+    <p>Versions in one group behave the same, as shown by the checker. If all 5 agree, the small model is sure; this happens on <b>61%</b> of tasks, which never touch the big model.</p>
+  </div>
+</section>
+
+<!-- 6 Speed and accuracy -->
+<section class="slide">
+  <h1>Two settings: one faster, one more accurate</h1>
+  <div class="body">
+    <div class="cols" style="gap: 60px; align-items: flex-start;">
+      <div style="flex: 1;">
+        <p style="font-size: 15px; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 4px; color: #0b6e4f;">FAST SETTING (NO JUDGE)</p>
+        <p style="font-size: 24px; margin-bottom: 8px;"><b>Speed: two models instead of three</b></p>
+        <p class="muted small" style="margin-bottom: 22px;">The GPU is 96% busy, so every model on it competes for time.</p>
+        <div class="bars" style="grid-template-columns: 230px 1fr 60px; row-gap: 22px;">
+          <div class="lab">baseline: 3 models<br><span class="muted">writer, fixer, big model</span></div>
+          <div class="track"><div class="bar gy" style="width:75%"></div></div><div class="val">105</div>
+          <div class="lab"><b>ours: 2 models</b><br><span class="muted"><span class="sm">small model</span> writes and fixes</span></div>
+          <div class="track"><div class="bar" style="width:90%"></div></div><div class="val sm">126</div>
+        </div>
+        <p class="muted small" style="margin-top: 16px;">tasks per minute, same RTX 4090. Accuracy: 41.3% vs. 40.0%.</p>
+      </div>
+      <div style="flex: 1;">
+        <p style="font-size: 15px; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 4px; color: #b35c00;">ACCURATE SETTING (WITH JUDGE)</p>
+        <p style="font-size: 24px; margin-bottom: 8px;"><b>Accuracy: the big model as judge</b></p>
+        <p class="muted small" style="margin-bottom: 22px;">It sees two versions and answers only "A" or "B": a short, cheap call.</p>
+        <div class="bars" style="grid-template-columns: 230px 1fr 70px; row-gap: 22px;">
+          <div class="lab">correct version among candidates</div>
+          <div class="track"><div class="bar lt" style="width:90%"></div></div><div class="val">45%</div>
+          <div class="lab">majority vote picks it</div>
+          <div class="track"><div class="bar gy" style="width:78%"></div></div><div class="val">39%</div>
+          <div class="lab"><b>big model as judge</b></div>
+          <div class="track"><div class="bar or" style="width:86%"></div></div><div class="val bg">43%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Example -->
+<section class="slide">
+  <h1>Example: the judge catches a wrong majority</h1>
+  <div class="body">
+    <p class="muted" style="font-size: 19px; margin-bottom: -10px;">Spec: one stage of a shift register. If L = 1, load R; else if E = 1, shift in w; else keep the value.</p>
+    <div class="cols" style="gap: 40px;">
+      <div style="flex: 0.95;">
+        <div class="node sm" style="text-align: left; margin-bottom: 12px;">
+          <p class="small"><b style="display:inline">Group A</b> · 3 of 5 small-model versions &nbsp;<span class="no">wrong</span></p>
+          <div class="mono" style="font-size: 17px; margin-top: 6px;">if (E) Q &lt;= R; else Q &lt;= w;</div></div>
+        <div class="node sm" style="text-align: left; margin-bottom: 12px;">
+          <p class="small"><b style="display:inline">Group B</b> · 2 of 5 small-model versions &nbsp;<span class="no">wrong</span></p>
+          <div class="mono" style="font-size: 17px; margin-top: 6px;">if (E) Q &lt;= R;</div></div>
+        <div class="node bg" style="text-align: left; margin-bottom: 22px;">
+          <p class="small"><b style="display:inline">Group C</b> · both big-model versions &nbsp;<span class="ok">correct</span></p>
+          <div class="mono" style="font-size: 17px; margin-top: 6px;">if (L) Q &lt;= R; else if (E) Q &lt;= w;</div></div>
+        <ul>
+          <li class="small">The small model's versions disagree → call the big model</li>
+          <li class="small">The judge prefers C over A and over B → answer C</li>
+          <li class="small">Majority vote would have picked A</li>
+        </ul>
+      </div>
+      <div style="flex: 1.05;">
+        <p class="small" style="margin-bottom: 6px;"><span class="ok">Judge's pick (C):</span> two muxes, load first</p>
+        <img src="img/schematic_pick.svg" style="width: 92%; margin-bottom: 22px;">
+        <p class="small" style="margin-bottom: 6px;"><span class="no">Majority's pick (A):</span> input L is not connected</p>
+        <img src="img/schematic_majority.svg" style="width: 80%;">
+        <p class="muted" style="font-size: 15px; margin-top: 6px;">Circuits drawn by Yosys from the generated code</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Results -->
+<section class="slide">
+  <h1>Results on VerilogEval: pick a setting</h1>
+  <div class="body" style="gap: 34px;">
+    <div class="cols" style="gap: 28px; align-items: stretch;">
+      <div class="grey stat" style="flex: 1;"><div class="l" style="font-weight: bold; color: #0b6e4f;">Fast setting (no judge)</div><div class="v sm">+19%</div><div class="l">throughput: 126 vs. 105 tasks/min<br>accuracy: 41.3% vs. 40.0%</div></div>
+      <div class="grey stat" style="flex: 1;"><div class="l" style="font-weight: bold; color: #b35c00;">Accurate setting (with judge)</div><div class="v sm">+3.2</div><div class="l">points: 43.2% vs. 40.0%<br>speed: 104 vs. 105 tasks/min</div></div>
+      <div class="grey stat" style="flex: 1;"><div class="l" style="font-weight: bold;">Both settings</div><div class="v sm">16 GB</div><div class="l">memory budget is enough;<br>the baseline does not fit</div></div>
+    </div>
+    <table>
+      <tr><th>system (one RTX 4090)</th><th class="r">VerilogEval</th><th class="r">tasks / min</th><th class="r">fits in 16 GB</th><th class="r">RTLLM</th></tr>
+      <tr><td>baseline: 3 models</td><td class="r">40.0%</td><td class="r">105</td><td class="r">no</td><td class="r">51.2%</td></tr>
+      <tr class="hl"><td>ours, fast setting (no judge)</td><td class="r">41.3%</td><td class="r">126</td><td class="r">yes</td><td class="r">48.8%</td></tr>
+      <tr class="hl"><td>ours, accurate setting (with judge)</td><td class="r">43.2%</td><td class="r">104</td><td class="r">yes</td><td class="r">48.8%</td></tr>
+    </table>
+    <p class="muted" style="font-size: 17px;">On RTLLM, ours is within one task of the baseline (1 task = 2.3 points). The checker only looks 20 clock cycles ahead.</p>
+  </div>
+</section>
+
+</body>
+</html>

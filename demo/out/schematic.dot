@@ -1,0 +1,27 @@
+digraph "TopModule" {
+label="TopModule";
+rankdir="LR";
+remincross=true;
+n3 [ shape=octagon, label="E", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="L", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="Q", color="black", fontcolor="black"];
+n6 [ shape=diamond, label="Q_reg", color="black", fontcolor="black"];
+n7 [ shape=octagon, label="R", color="black", fontcolor="black"];
+n8 [ shape=octagon, label="clk", color="black", fontcolor="black"];
+n9 [ shape=octagon, label="w", color="black", fontcolor="black"];
+c12 [ shape=record, label="{{<p10> CLK|<p11> D}|$7\n$dff|{<p5> Q}}",  ];
+c17 [ shape=record, label="{{<p13> A|<p14> B|<p15> S}|$2\n$mux|{<p16> Y}}",  ];
+c18 [ shape=record, label="{{<p13> A|<p14> B|<p15> S}|$5\n$mux|{<p16> Y}}",  ];
+x0 [shape=point, ];
+c18:p16:e -> c12:p11:w [color="black", fontcolor="black", label=""];
+c17:p16:e -> c18:p13:w [color="black", fontcolor="black", label=""];
+n3:e -> c17:p15:w [color="black", fontcolor="black", label=""];
+n4:e -> c18:p15:w [color="black", fontcolor="black", label=""];
+x0:e -> n5:w [color="black", fontcolor="black", label=""];
+c12:p5:e -> n6:w [color="black", fontcolor="black", label=""];
+n6:e -> c17:p13:w [color="black", fontcolor="black", label=""];
+n6:e -> x0:w [color="black", fontcolor="black", label=""];
+n7:e -> c18:p14:w [color="black", fontcolor="black", label=""];
+n8:e -> c12:p10:w [color="black", fontcolor="black", label=""];
+n9:e -> c17:p14:w [color="black", fontcolor="black", label=""];
+}

@@ -1,0 +1,23 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/rc_c05/final",
+ "tag": "rc_c05",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.21548387096774194,
+ "pass_at_5": 0.25161290322580643,
+ "compile_rate": 0.8219354838709677,
+ "hit_token_cap_rate": 0.06451612903225806,
+ "mean_completion_tokens": 293.3148387096774,
+ "failure_classes": {
+  "mismatch": 470,
+  "pass": 167,
+  "empty": 49,
+  "compile_error": 37,
+  "wire_redeclared": 21,
+  "unknown_module": 17,
+  "syntax_error": 14
+ },
+ "generation_wall_s": 59.98412346839905
+}

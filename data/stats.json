@@ -1,0 +1,59 @@
+{
+ "filters": {
+  "vt_unverified": {
+   "0_raw": 10104,
+   "1_parsed": 10104,
+   "2_compiles": 9739,
+   "3_length": 9177,
+   "4_dedup": 8962,
+   "5_decontam": 8899
+  },
+  "vt": {
+   "0_raw": 10069,
+   "1_parsed": 10069,
+   "2_compiles": 9889,
+   "3_length": 9834,
+   "4_dedup": 9711,
+   "5_decontam": 9636
+  },
+  "rtlcoder": {
+   "0_raw": 26532,
+   "1_parsed": 26526,
+   "2_compiles": 16123,
+   "3_length": 16029,
+   "4_dedup": 15889,
+   "5_decontam": 15755
+  },
+  "codev_rl": {
+   "0_raw": 3133,
+   "1_parsed": 3127,
+   "2_compiles": 3126,
+   "3_length": 3083,
+   "4_dedup": 3083,
+   "5_decontam": 3080
+  }
+ },
+ "files": {
+  "vt_train": 9336,
+  "vt_val": 300,
+  "vt_unverified": 8899,
+  "rtlcoder": 15755,
+  "rtlcoder_matched": 9336,
+  "codev_rl": 3080
+ },
+ "decontam_hits_by_source": {
+  "vt_unverified": 63,
+  "vt": 75,
+  "rtlcoder": 134,
+  "codev_rl": 3
+ },
+ "benchmark_tasks_hit": 30,
+ "tokens_median": {
+  "vt_train": 469,
+  "vt_val": 457,
+  "vt_unverified": 823,
+  "rtlcoder": 567,
+  "rtlcoder_matched": 568,
+  "codev_rl": 754
+ }
+}

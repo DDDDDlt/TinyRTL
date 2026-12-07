@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Plot a VCD as a PNG waveform (see tinyrtl/scripts/wave.py)
+exec ~/.conda/envs/jevlite/bin/python "$(dirname "$(readlink -f "$0")")/../../scripts/wave.py" "$@"

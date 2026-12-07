@@ -1,0 +1,25 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+ "tag": "zs_c05",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.03483870967741935,
+ "pass_at_5": 0.05806451612903226,
+ "compile_rate": 0.22580645161290322,
+ "hit_token_cap_rate": 0.07741935483870968,
+ "mean_completion_tokens": 291.8735483870968,
+ "failure_classes": {
+  "syntax_error": 311,
+  "mismatch": 147,
+  "wire_redeclared": 124,
+  "compile_error": 97,
+  "empty": 61,
+  "pass": 27,
+  "explicit_cast": 4,
+  "zero_width": 3,
+  "timeout": 1
+ },
+ "generation_wall_s": 54.179136991500854
+}

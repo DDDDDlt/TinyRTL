@@ -1,0 +1,24 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/q1s_rc/final",
+ "tag": "q1s_rc",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.19741935483870968,
+ "pass_at_5": 0.23225806451612904,
+ "compile_rate": 0.7858064516129032,
+ "hit_token_cap_rate": 0.06064516129032258,
+ "mean_completion_tokens": 290.36387096774195,
+ "failure_classes": {
+  "mismatch": 450,
+  "pass": 153,
+  "compile_error": 62,
+  "empty": 45,
+  "syntax_error": 24,
+  "wire_redeclared": 20,
+  "unknown_module": 15,
+  "timeout": 6
+ },
+ "generation_wall_s": 59.508647441864014
+}

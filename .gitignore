@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.dbg/
+
+# Model checkpoints and run logs stay local (checkpoints are published separately); keep only training curves.
+runs/*
+!runs/*/
+runs/*/*
+!runs/*/train_log.json
+
+# Datasets are rebuilt by scripts/build_data.py from the public sources (see README); keep only the summaries.
+data/*
+!data/stats.json
+!data/decontam_hits.jsonl
+
+# Benchmark checkouts (cloned separately, see README)
+grader/benchmarks/verilog-eval
+grader/benchmarks/RTLLM
+grader/benchmarks/RTL-Coder
+
+# Large, regenerable demo frames
+results/demo/frames/
+results/demo/term_frames/
+
+# Presentation prep and superseded drafts
+docs/report/
+docs/slides/speaker_notes*.md
+docs/slides/QA_notes_zh.md
+docs/slides/preview_all_pages.png
+docs/slides/img/*.png
+docs/*.zip

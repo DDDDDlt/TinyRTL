@@ -1,0 +1,78 @@
+{
+ "tiny": "distill_c15",
+ "big": "qwen14b",
+ "n_tasks": 155,
+ "tiny_alone_first_sample": 0.38064516129032255,
+ "tiny_alone_majority_cluster": 0.3870967741935484,
+ "big_alone": 0.3935483870967742,
+ "conf_vs_correct": {
+  "0.0": [
+   0,
+   8
+  ],
+  "0.2": [
+   2,
+   14
+  ],
+  "0.4": [
+   4,
+   21
+  ],
+  "0.6": [
+   1,
+   20
+  ],
+  "0.8": [
+   1,
+   13
+  ],
+  "1.0": [
+   52,
+   79
+  ]
+ },
+ "curve": [
+  {
+   "tau": 0.0,
+   "escalated": 0.0,
+   "pass": 0.3870967741935484,
+   "random_routing_pass": 0.3806451612903223
+  },
+  {
+   "tau": 0.2,
+   "escalated": 0.05161290322580645,
+   "pass": 0.4,
+   "random_routing_pass": 0.3816129032258068
+  },
+  {
+   "tau": 0.4,
+   "escalated": 0.14193548387096774,
+   "pass": 0.4,
+   "random_routing_pass": 0.38270967741935485
+  },
+  {
+   "tau": 0.6,
+   "escalated": 0.27741935483870966,
+   "pass": 0.4,
+   "random_routing_pass": 0.385709677419355
+  },
+  {
+   "tau": 0.8,
+   "escalated": 0.4064516129032258,
+   "pass": 0.4258064516129032,
+   "random_routing_pass": 0.38690322580645176
+  },
+  {
+   "tau": 1.0,
+   "escalated": 0.49032258064516127,
+   "pass": 0.43870967741935485,
+   "random_routing_pass": 0.38861290322580655
+  },
+  {
+   "tau": 1.01,
+   "escalated": 1.0,
+   "pass": 0.3935483870967742,
+   "random_routing_pass": 0.39354838709677287
+  }
+ ]
+}

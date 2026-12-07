@@ -1,0 +1,1551 @@
+{
+ "args": {
+  "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/distill_c15/final",
+  "data": "tinyrtl/data/codev_rl.jsonl",
+  "out": "tinyrtl/runs/grpo2_c15",
+  "steps": 150,
+  "prompts_per_step": 16,
+  "group": 8,
+  "lr": 1e-05,
+  "lora_r": 64,
+  "max_new_tokens": 1024,
+  "max_prompt_tokens": 1024,
+  "n_val": 100,
+  "micro": 1,
+  "vllm_mem": 0.3,
+  "seed": 0
+ },
+ "n_train": 2959,
+ "steps": [
+  {
+   "step": 1,
+   "mean_reward": 0.22343751788139343,
+   "equiv_rate": 0.1640625,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 9.2,
+   "train_s": 7.8,
+   "elapsed_min": 0.5
+  },
+  {
+   "step": 2,
+   "mean_reward": 0.14218750596046448,
+   "equiv_rate": 0.0703125,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 9.9,
+   "train_s": 10.1,
+   "elapsed_min": 3.1
+  },
+  {
+   "step": 3,
+   "mean_reward": 0.24765624105930328,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 12,
+   "trained_seqs": 128,
+   "gen_s": 9.9,
+   "train_s": 11.4,
+   "elapsed_min": 4.5
+  },
+  {
+   "step": 4,
+   "mean_reward": 0.21718750894069672,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 8.8,
+   "train_s": 9.9,
+   "elapsed_min": 5.0
+  },
+  {
+   "step": 5,
+   "mean_reward": 0.3382812440395355,
+   "equiv_rate": 0.2890625,
+   "groups_with_signal": 9,
+   "trained_seqs": 104,
+   "gen_s": 8.2,
+   "train_s": 7.8,
+   "elapsed_min": 6.1
+  },
+  {
+   "step": 6,
+   "mean_reward": 0.18125000596046448,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 8.9,
+   "train_s": 10.1,
+   "elapsed_min": 6.5
+  },
+  {
+   "step": 7,
+   "mean_reward": 0.1640625,
+   "equiv_rate": 0.09375,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 7.7,
+   "train_s": 9.4,
+   "elapsed_min": 7.1
+  },
+  {
+   "step": 8,
+   "mean_reward": 0.203125,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 9.2,
+   "train_s": 10.0,
+   "elapsed_min": 7.4
+  },
+  {
+   "step": 9,
+   "mean_reward": 0.18437500298023224,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 8.8,
+   "train_s": 9.2,
+   "elapsed_min": 8.3
+  },
+  {
+   "step": 10,
+   "mean_reward": 0.1914062649011612,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 10.0,
+   "train_s": 9.9,
+   "elapsed_min": 10.9
+  },
+  {
+   "step": 11,
+   "mean_reward": 0.2757812440395355,
+   "equiv_rate": 0.21875,
+   "groups_with_signal": 12,
+   "trained_seqs": 112,
+   "gen_s": 7.3,
+   "train_s": 8.5,
+   "elapsed_min": 11.2
+  },
+  {
+   "step": 12,
+   "mean_reward": 0.24765625596046448,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.9,
+   "train_s": 10.1,
+   "elapsed_min": 12.9
+  },
+  {
+   "step": 13,
+   "mean_reward": 0.20234376192092896,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 14,
+   "trained_seqs": 128,
+   "gen_s": 9.1,
+   "train_s": 9.9,
+   "elapsed_min": 13.5
+  },
+  {
+   "step": 14,
+   "mean_reward": 0.22968749701976776,
+   "equiv_rate": 0.171875,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 10.3,
+   "train_s": 9.6,
+   "elapsed_min": 15.0
+  },
+  {
+   "step": 15,
+   "mean_reward": 0.21406249701976776,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 9.0,
+   "train_s": 9.4,
+   "elapsed_min": 15.6
+  },
+  {
+   "step": 16,
+   "mean_reward": 0.17734374105930328,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.6,
+   "train_s": 9.6,
+   "elapsed_min": 16.9
+  },
+  {
+   "step": 17,
+   "mean_reward": 0.3046875,
+   "equiv_rate": 0.25,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 6.3,
+   "train_s": 8.0,
+   "elapsed_min": 17.8
+  },
+  {
+   "step": 18,
+   "mean_reward": 0.10859375447034836,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 9.4,
+   "train_s": 9.8,
+   "elapsed_min": 19.1
+  },
+  {
+   "step": 19,
+   "mean_reward": 0.19765624403953552,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 9.1,
+   "train_s": 9.7,
+   "elapsed_min": 19.6
+  },
+  {
+   "step": 20,
+   "mean_reward": 0.18828125298023224,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 14,
+   "trained_seqs": 120,
+   "gen_s": 7.3,
+   "train_s": 9.0,
+   "elapsed_min": 20.7
+  },
+  {
+   "step": 21,
+   "mean_reward": 0.19687499105930328,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 9,
+   "trained_seqs": 104,
+   "gen_s": 9.6,
+   "train_s": 8.5,
+   "elapsed_min": 21.2
+  },
+  {
+   "step": 22,
+   "mean_reward": 0.2421875,
+   "equiv_rate": 0.171875,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 7.5,
+   "train_s": 9.1,
+   "elapsed_min": 21.6
+  },
+  {
+   "step": 23,
+   "mean_reward": 0.2070312350988388,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 8.9,
+   "train_s": 9.1,
+   "elapsed_min": 22.4
+  },
+  {
+   "step": 24,
+   "mean_reward": 0.2562499940395355,
+   "equiv_rate": 0.203125,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 9.7,
+   "train_s": 9.7,
+   "elapsed_min": 22.7
+  },
+  {
+   "step": 25,
+   "mean_reward": 0.21875,
+   "equiv_rate": 0.1640625,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 8.9,
+   "train_s": 8.7,
+   "elapsed_min": 23.3
+  },
+  {
+   "step": 26,
+   "mean_reward": 0.15000000596046448,
+   "equiv_rate": 0.0859375,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 8.4,
+   "train_s": 8.7,
+   "elapsed_min": 24.5
+  },
+  {
+   "step": 27,
+   "mean_reward": 0.2710937559604645,
+   "equiv_rate": 0.2109375,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 8.7,
+   "train_s": 7.6,
+   "elapsed_min": 26.3
+  },
+  {
+   "step": 28,
+   "mean_reward": 0.22421877086162567,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 10.7,
+   "train_s": 11.1,
+   "elapsed_min": 26.8
+  },
+  {
+   "step": 29,
+   "mean_reward": 0.2890625,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 8.5,
+   "train_s": 8.3,
+   "elapsed_min": 27.1
+  },
+  {
+   "step": 30,
+   "mean_reward": 0.24609375,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 9.3,
+   "train_s": 9.3,
+   "elapsed_min": 27.6
+  },
+  {
+   "step": 31,
+   "mean_reward": 0.24609375,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 9.3,
+   "train_s": 10.1,
+   "elapsed_min": 28.6
+  },
+  {
+   "step": 32,
+   "mean_reward": 0.18984375894069672,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 8.5,
+   "train_s": 8.7,
+   "elapsed_min": 30.7
+  },
+  {
+   "step": 33,
+   "mean_reward": 0.29218751192092896,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 8.4,
+   "train_s": 8.6,
+   "elapsed_min": 32.2
+  },
+  {
+   "step": 34,
+   "mean_reward": 0.18671876192092896,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 9.1,
+   "train_s": 8.5,
+   "elapsed_min": 32.7
+  },
+  {
+   "step": 35,
+   "mean_reward": 0.2070312649011612,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 9.3,
+   "train_s": 8.8,
+   "elapsed_min": 33.8
+  },
+  {
+   "step": 36,
+   "mean_reward": 0.23359374701976776,
+   "equiv_rate": 0.1640625,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 8.5,
+   "train_s": 8.6,
+   "elapsed_min": 34.2
+  },
+  {
+   "step": 37,
+   "mean_reward": 0.11015626043081284,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 10.1,
+   "train_s": 10.7,
+   "elapsed_min": 35.3
+  },
+  {
+   "step": 38,
+   "mean_reward": 0.1875000149011612,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 9.2,
+   "train_s": 8.7,
+   "elapsed_min": 35.9
+  },
+  {
+   "step": 39,
+   "mean_reward": 0.09296875447034836,
+   "equiv_rate": 0.0078125,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 9.3,
+   "train_s": 9.7,
+   "elapsed_min": 36.3
+  },
+  {
+   "step": 40,
+   "mean_reward": 0.4312499761581421,
+   "equiv_rate": 0.3828125,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 8.5,
+   "train_s": 7.6,
+   "elapsed_min": 36.6
+  },
+  {
+   "step": 41,
+   "mean_reward": 0.24843750894069672,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 6.1,
+   "train_s": 8.2,
+   "elapsed_min": 38.9
+  },
+  {
+   "step": 42,
+   "mean_reward": 0.23984377086162567,
+   "equiv_rate": 0.171875,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 8.6,
+   "train_s": 8.2,
+   "elapsed_min": 39.2
+  },
+  {
+   "step": 43,
+   "mean_reward": 0.12656249105930328,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 9.2,
+   "train_s": 9.9,
+   "elapsed_min": 39.5
+  },
+  {
+   "step": 44,
+   "mean_reward": 0.16953125596046448,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.9,
+   "train_s": 9.8,
+   "elapsed_min": 40.6
+  },
+  {
+   "step": 45,
+   "mean_reward": 0.18984375894069672,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 8.9,
+   "train_s": 8.9,
+   "elapsed_min": 40.9
+  },
+  {
+   "step": 46,
+   "mean_reward": 0.11250000447034836,
+   "equiv_rate": 0.03125,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 8.8,
+   "train_s": 9.6,
+   "elapsed_min": 41.3
+  },
+  {
+   "step": 47,
+   "mean_reward": 0.20078125596046448,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 8.4,
+   "train_s": 10.1,
+   "elapsed_min": 42.4
+  },
+  {
+   "step": 48,
+   "mean_reward": 0.15234375,
+   "equiv_rate": 0.078125,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 10.0,
+   "train_s": 10.3,
+   "elapsed_min": 43.5
+  },
+  {
+   "step": 49,
+   "mean_reward": 0.20859375596046448,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 6.2,
+   "train_s": 8.8,
+   "elapsed_min": 43.8
+  },
+  {
+   "step": 50,
+   "mean_reward": 0.26093751192092896,
+   "equiv_rate": 0.2109375,
+   "groups_with_signal": 9,
+   "trained_seqs": 104,
+   "gen_s": 9.6,
+   "train_s": 8.5,
+   "elapsed_min": 44.2
+  },
+  {
+   "step": 51,
+   "mean_reward": 0.2875000238418579,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 5.9,
+   "train_s": 7.5,
+   "elapsed_min": 44.8
+  },
+  {
+   "step": 52,
+   "mean_reward": 0.22734373807907104,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 9.7,
+   "train_s": 9.4,
+   "elapsed_min": 45.2
+  },
+  {
+   "step": 53,
+   "mean_reward": 0.2554687559604645,
+   "equiv_rate": 0.1953125,
+   "groups_with_signal": 12,
+   "trained_seqs": 112,
+   "gen_s": 8.8,
+   "train_s": 9.0,
+   "elapsed_min": 46.4
+  },
+  {
+   "step": 54,
+   "mean_reward": 0.27734375,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 8,
+   "trained_seqs": 96,
+   "gen_s": 9.7,
+   "train_s": 8.3,
+   "elapsed_min": 49.0
+  },
+  {
+   "step": 55,
+   "mean_reward": 0.3335937559604645,
+   "equiv_rate": 0.28125,
+   "groups_with_signal": 11,
+   "trained_seqs": 104,
+   "gen_s": 9.6,
+   "train_s": 8.6,
+   "elapsed_min": 49.5
+  },
+  {
+   "step": 56,
+   "mean_reward": 0.16953125596046448,
+   "equiv_rate": 0.0859375,
+   "groups_with_signal": 7,
+   "trained_seqs": 120,
+   "gen_s": 7.2,
+   "train_s": 8.7,
+   "elapsed_min": 49.8
+  },
+  {
+   "step": 57,
+   "mean_reward": 0.3265625238418579,
+   "equiv_rate": 0.28125,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 9.4,
+   "train_s": 8.9,
+   "elapsed_min": 51.5
+  },
+  {
+   "step": 58,
+   "mean_reward": 0.42500001192092896,
+   "equiv_rate": 0.3671875,
+   "groups_with_signal": 8,
+   "trained_seqs": 104,
+   "gen_s": 8.4,
+   "train_s": 8.4,
+   "elapsed_min": 53.3
+  },
+  {
+   "step": 59,
+   "mean_reward": 0.3499999940395355,
+   "equiv_rate": 0.296875,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 9.1,
+   "train_s": 8.1,
+   "elapsed_min": 53.7
+  },
+  {
+   "step": 60,
+   "mean_reward": 0.2289062738418579,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 8.7,
+   "train_s": 9.0,
+   "elapsed_min": 54.0
+  },
+  {
+   "step": 61,
+   "mean_reward": 0.20156250894069672,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 8.7,
+   "train_s": 9.0,
+   "elapsed_min": 55.6
+  },
+  {
+   "step": 62,
+   "mean_reward": 0.21406249701976776,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 7.0,
+   "train_s": 8.2,
+   "elapsed_min": 56.2
+  },
+  {
+   "step": 63,
+   "mean_reward": 0.14531250298023224,
+   "equiv_rate": 0.0625,
+   "groups_with_signal": 7,
+   "trained_seqs": 128,
+   "gen_s": 8.7,
+   "train_s": 9.5,
+   "elapsed_min": 57.7
+  },
+  {
+   "step": 64,
+   "mean_reward": 0.13593749701976776,
+   "equiv_rate": 0.0546875,
+   "groups_with_signal": 7,
+   "trained_seqs": 128,
+   "gen_s": 7.0,
+   "train_s": 9.0,
+   "elapsed_min": 58.0
+  },
+  {
+   "step": 65,
+   "mean_reward": 0.24375000596046448,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 13,
+   "trained_seqs": 112,
+   "gen_s": 9.4,
+   "train_s": 9.2,
+   "elapsed_min": 59.0
+  },
+  {
+   "step": 66,
+   "mean_reward": 0.21328124403953552,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 10.0,
+   "train_s": 10.5,
+   "elapsed_min": 61.7
+  },
+  {
+   "step": 67,
+   "mean_reward": 0.23906250298023224,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 12,
+   "trained_seqs": 112,
+   "gen_s": 9.7,
+   "train_s": 9.4,
+   "elapsed_min": 62.1
+  },
+  {
+   "step": 68,
+   "mean_reward": 0.10000000149011612,
+   "equiv_rate": 0.0234375,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 9.6,
+   "train_s": 10.0,
+   "elapsed_min": 62.6
+  },
+  {
+   "step": 69,
+   "mean_reward": 0.2171875238418579,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 6.2,
+   "train_s": 9.1,
+   "elapsed_min": 62.9
+  },
+  {
+   "step": 70,
+   "mean_reward": 0.20546875894069672,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 10.0,
+   "train_s": 10.0,
+   "elapsed_min": 63.6
+  },
+  {
+   "step": 71,
+   "mean_reward": 0.125,
+   "equiv_rate": 0.03125,
+   "groups_with_signal": 5,
+   "trained_seqs": 128,
+   "gen_s": 7.8,
+   "train_s": 9.1,
+   "elapsed_min": 64.2
+  },
+  {
+   "step": 72,
+   "mean_reward": 0.17656251788139343,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 9.0,
+   "train_s": 8.7,
+   "elapsed_min": 64.5
+  },
+  {
+   "step": 73,
+   "mean_reward": 0.15859375894069672,
+   "equiv_rate": 0.0859375,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 6.8,
+   "train_s": 8.9,
+   "elapsed_min": 64.8
+  },
+  {
+   "step": 74,
+   "mean_reward": 0.234375,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 7.3,
+   "train_s": 8.5,
+   "elapsed_min": 65.1
+  },
+  {
+   "step": 75,
+   "mean_reward": 0.2601562738418579,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 7,
+   "trained_seqs": 112,
+   "gen_s": 6.2,
+   "train_s": 8.2,
+   "elapsed_min": 65.4
+  },
+  {
+   "step": 76,
+   "mean_reward": 0.19687503576278687,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 4,
+   "trained_seqs": 104,
+   "gen_s": 9.5,
+   "train_s": 8.0,
+   "elapsed_min": 66.3
+  },
+  {
+   "step": 77,
+   "mean_reward": 0.2226562649011612,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 8.7,
+   "train_s": 8.9,
+   "elapsed_min": 66.6
+  },
+  {
+   "step": 78,
+   "mean_reward": 0.14921875298023224,
+   "equiv_rate": 0.078125,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 7.8,
+   "train_s": 9.1,
+   "elapsed_min": 67.1
+  },
+  {
+   "step": 79,
+   "mean_reward": 0.18203124403953552,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.0,
+   "train_s": 9.5,
+   "elapsed_min": 67.5
+  },
+  {
+   "step": 80,
+   "mean_reward": 0.20859377086162567,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 7.7,
+   "train_s": 9.1,
+   "elapsed_min": 67.8
+  },
+  {
+   "step": 81,
+   "mean_reward": 0.15937501192092896,
+   "equiv_rate": 0.0859375,
+   "groups_with_signal": 12,
+   "trained_seqs": 128,
+   "gen_s": 9.7,
+   "train_s": 10.2,
+   "elapsed_min": 69.8
+  },
+  {
+   "step": 82,
+   "mean_reward": 0.27421873807907104,
+   "equiv_rate": 0.21875,
+   "groups_with_signal": 8,
+   "trained_seqs": 96,
+   "gen_s": 7.7,
+   "train_s": 7.0,
+   "elapsed_min": 70.2
+  },
+  {
+   "step": 83,
+   "mean_reward": 0.18281251192092896,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 8.2,
+   "train_s": 8.7,
+   "elapsed_min": 70.6
+  },
+  {
+   "step": 84,
+   "mean_reward": 0.2867187559604645,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 11,
+   "trained_seqs": 104,
+   "gen_s": 8.9,
+   "train_s": 8.4,
+   "elapsed_min": 70.9
+  },
+  {
+   "step": 85,
+   "mean_reward": 0.1523437350988388,
+   "equiv_rate": 0.078125,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 6.4,
+   "train_s": 8.2,
+   "elapsed_min": 71.4
+  },
+  {
+   "step": 86,
+   "mean_reward": 0.33906251192092896,
+   "equiv_rate": 0.2734375,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 6.2,
+   "train_s": 7.4,
+   "elapsed_min": 71.6
+  },
+  {
+   "step": 87,
+   "mean_reward": 0.22343750298023224,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 7.7,
+   "train_s": 9.1,
+   "elapsed_min": 72.1
+  },
+  {
+   "step": 88,
+   "mean_reward": 0.18828125298023224,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 10.2,
+   "train_s": 10.4,
+   "elapsed_min": 72.7
+  },
+  {
+   "step": 89,
+   "mean_reward": 0.26171875,
+   "equiv_rate": 0.1953125,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 9.8,
+   "train_s": 9.8,
+   "elapsed_min": 73.5
+  },
+  {
+   "step": 90,
+   "mean_reward": 0.18515625596046448,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 10,
+   "trained_seqs": 112,
+   "gen_s": 9.0,
+   "train_s": 8.4,
+   "elapsed_min": 74.2
+  },
+  {
+   "step": 91,
+   "mean_reward": 0.1875,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 11,
+   "trained_seqs": 96,
+   "gen_s": 9.7,
+   "train_s": 7.7,
+   "elapsed_min": 75.8
+  },
+  {
+   "step": 92,
+   "mean_reward": 0.17421875894069672,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 13,
+   "trained_seqs": 128,
+   "gen_s": 8.9,
+   "train_s": 9.5,
+   "elapsed_min": 76.3
+  },
+  {
+   "step": 93,
+   "mean_reward": 0.14453125,
+   "equiv_rate": 0.0546875,
+   "groups_with_signal": 6,
+   "trained_seqs": 128,
+   "gen_s": 9.0,
+   "train_s": 9.9,
+   "elapsed_min": 76.7
+  },
+  {
+   "step": 94,
+   "mean_reward": 0.24765625596046448,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 7.8,
+   "train_s": 8.4,
+   "elapsed_min": 77.2
+  },
+  {
+   "step": 95,
+   "mean_reward": 0.22031250596046448,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 13,
+   "trained_seqs": 120,
+   "gen_s": 9.3,
+   "train_s": 9.6,
+   "elapsed_min": 77.8
+  },
+  {
+   "step": 96,
+   "mean_reward": 0.18125000596046448,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 12,
+   "trained_seqs": 128,
+   "gen_s": 9.5,
+   "train_s": 10.0,
+   "elapsed_min": 78.9
+  },
+  {
+   "step": 97,
+   "mean_reward": 0.15781250596046448,
+   "equiv_rate": 0.0859375,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 8.6,
+   "train_s": 8.8,
+   "elapsed_min": 79.7
+  },
+  {
+   "step": 98,
+   "mean_reward": 0.33124998211860657,
+   "equiv_rate": 0.265625,
+   "groups_with_signal": 8,
+   "trained_seqs": 104,
+   "gen_s": 10.2,
+   "train_s": 9.0,
+   "elapsed_min": 80.2
+  },
+  {
+   "step": 99,
+   "mean_reward": 0.3500000238418579,
+   "equiv_rate": 0.2890625,
+   "groups_with_signal": 5,
+   "trained_seqs": 96,
+   "gen_s": 8.7,
+   "train_s": 6.9,
+   "elapsed_min": 80.5
+  },
+  {
+   "step": 100,
+   "mean_reward": 0.2367187738418579,
+   "equiv_rate": 0.171875,
+   "groups_with_signal": 11,
+   "trained_seqs": 128,
+   "gen_s": 8.8,
+   "train_s": 9.2,
+   "elapsed_min": 81.3
+  },
+  {
+   "step": 101,
+   "mean_reward": 0.07343750447034836,
+   "equiv_rate": 0.0,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 9.2,
+   "train_s": 9.5,
+   "elapsed_min": 83.1
+  },
+  {
+   "step": 102,
+   "mean_reward": 0.28984376788139343,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 9.9,
+   "train_s": 10.1,
+   "elapsed_min": 83.7
+  },
+  {
+   "step": 103,
+   "mean_reward": 0.1953124850988388,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 5,
+   "trained_seqs": 120,
+   "gen_s": 5.1,
+   "train_s": 8.2,
+   "elapsed_min": 83.9
+  },
+  {
+   "step": 104,
+   "mean_reward": 0.25937503576278687,
+   "equiv_rate": 0.1953125,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 9.0,
+   "train_s": 8.9,
+   "elapsed_min": 85.0
+  },
+  {
+   "step": 105,
+   "mean_reward": 0.22109375894069672,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 5,
+   "trained_seqs": 112,
+   "gen_s": 5.0,
+   "train_s": 7.5,
+   "elapsed_min": 88.3
+  },
+  {
+   "step": 106,
+   "mean_reward": 0.19687500596046448,
+   "equiv_rate": 0.125,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 9.6,
+   "train_s": 10.1,
+   "elapsed_min": 88.9
+  },
+  {
+   "step": 107,
+   "mean_reward": 0.24609375,
+   "equiv_rate": 0.171875,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 9.1,
+   "train_s": 9.4,
+   "elapsed_min": 89.3
+  },
+  {
+   "step": 108,
+   "mean_reward": 0.26874998211860657,
+   "equiv_rate": 0.2109375,
+   "groups_with_signal": 12,
+   "trained_seqs": 120,
+   "gen_s": 9.0,
+   "train_s": 9.2,
+   "elapsed_min": 89.6
+  },
+  {
+   "step": 109,
+   "mean_reward": 0.09453125298023224,
+   "equiv_rate": 0.0078125,
+   "groups_with_signal": 6,
+   "trained_seqs": 128,
+   "gen_s": 6.6,
+   "train_s": 9.3,
+   "elapsed_min": 90.6
+  },
+  {
+   "step": 110,
+   "mean_reward": 0.2421875,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 8.3,
+   "train_s": 8.5,
+   "elapsed_min": 93.6
+  },
+  {
+   "step": 111,
+   "mean_reward": 0.12968748807907104,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 7,
+   "trained_seqs": 128,
+   "gen_s": 9.5,
+   "train_s": 10.2,
+   "elapsed_min": 94.0
+  },
+  {
+   "step": 112,
+   "mean_reward": 0.28046873211860657,
+   "equiv_rate": 0.2265625,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 6.7,
+   "train_s": 8.2,
+   "elapsed_min": 96.5
+  },
+  {
+   "step": 113,
+   "mean_reward": 0.14375001192092896,
+   "equiv_rate": 0.0703125,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 9.6,
+   "train_s": 8.8,
+   "elapsed_min": 97.4
+  },
+  {
+   "step": 114,
+   "mean_reward": 0.1898437738418579,
+   "equiv_rate": 0.109375,
+   "groups_with_signal": 7,
+   "trained_seqs": 128,
+   "gen_s": 8.4,
+   "train_s": 9.7,
+   "elapsed_min": 97.7
+  },
+  {
+   "step": 115,
+   "mean_reward": 0.30703121423721313,
+   "equiv_rate": 0.25,
+   "groups_with_signal": 10,
+   "trained_seqs": 104,
+   "gen_s": 6.8,
+   "train_s": 8.0,
+   "elapsed_min": 99.1
+  },
+  {
+   "step": 116,
+   "mean_reward": 0.19374999403953552,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 11,
+   "trained_seqs": 120,
+   "gen_s": 6.7,
+   "train_s": 8.6,
+   "elapsed_min": 99.5
+  },
+  {
+   "step": 117,
+   "mean_reward": 0.21718749403953552,
+   "equiv_rate": 0.1484375,
+   "groups_with_signal": 9,
+   "trained_seqs": 120,
+   "gen_s": 5.7,
+   "train_s": 8.1,
+   "elapsed_min": 100.1
+  },
+  {
+   "step": 118,
+   "mean_reward": 0.26249998807907104,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 6,
+   "trained_seqs": 112,
+   "gen_s": 8.2,
+   "train_s": 8.9,
+   "elapsed_min": 100.7
+  },
+  {
+   "step": 119,
+   "mean_reward": 0.13828125596046448,
+   "equiv_rate": 0.0625,
+   "groups_with_signal": 12,
+   "trained_seqs": 128,
+   "gen_s": 9.9,
+   "train_s": 10.2,
+   "elapsed_min": 101.4
+  },
+  {
+   "step": 120,
+   "mean_reward": 0.2601562440395355,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 8.5,
+   "train_s": 8.9,
+   "elapsed_min": 102.0
+  },
+  {
+   "step": 121,
+   "mean_reward": 0.2835937738418579,
+   "equiv_rate": 0.2109375,
+   "groups_with_signal": 6,
+   "trained_seqs": 104,
+   "gen_s": 9.3,
+   "train_s": 8.2,
+   "elapsed_min": 102.7
+  },
+  {
+   "step": 122,
+   "mean_reward": 0.17421875894069672,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 9.4,
+   "train_s": 10.3,
+   "elapsed_min": 103.3
+  },
+  {
+   "step": 123,
+   "mean_reward": 0.25859376788139343,
+   "equiv_rate": 0.1953125,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 7.8,
+   "train_s": 9.0,
+   "elapsed_min": 104.6
+  },
+  {
+   "step": 124,
+   "mean_reward": 0.12890625,
+   "equiv_rate": 0.0546875,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 8.6,
+   "train_s": 9.4,
+   "elapsed_min": 106.0
+  },
+  {
+   "step": 125,
+   "mean_reward": 0.17890626192092896,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 8,
+   "trained_seqs": 128,
+   "gen_s": 9.3,
+   "train_s": 9.6,
+   "elapsed_min": 108.4
+  },
+  {
+   "step": 126,
+   "mean_reward": 0.2632812559604645,
+   "equiv_rate": 0.1875,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 8.7,
+   "train_s": 8.9,
+   "elapsed_min": 109.3
+  },
+  {
+   "step": 127,
+   "mean_reward": 0.28437501192092896,
+   "equiv_rate": 0.2109375,
+   "groups_with_signal": 7,
+   "trained_seqs": 112,
+   "gen_s": 7.9,
+   "train_s": 8.4,
+   "elapsed_min": 110.2
+  },
+  {
+   "step": 128,
+   "mean_reward": 0.12031249701976776,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 7,
+   "trained_seqs": 120,
+   "gen_s": 9.3,
+   "train_s": 9.8,
+   "elapsed_min": 111.0
+  },
+  {
+   "step": 129,
+   "mean_reward": 0.21562498807907104,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 9,
+   "trained_seqs": 112,
+   "gen_s": 9.0,
+   "train_s": 8.2,
+   "elapsed_min": 111.4
+  },
+  {
+   "step": 130,
+   "mean_reward": 0.2289062738418579,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 8.1,
+   "train_s": 9.6,
+   "elapsed_min": 112.9
+  },
+  {
+   "step": 131,
+   "mean_reward": 0.3343750238418579,
+   "equiv_rate": 0.265625,
+   "groups_with_signal": 6,
+   "trained_seqs": 104,
+   "gen_s": 6.8,
+   "train_s": 7.7,
+   "elapsed_min": 113.4
+  },
+  {
+   "step": 132,
+   "mean_reward": 0.38203126192092896,
+   "equiv_rate": 0.3203125,
+   "groups_with_signal": 7,
+   "trained_seqs": 104,
+   "gen_s": 7.9,
+   "train_s": 7.3,
+   "elapsed_min": 113.7
+  },
+  {
+   "step": 133,
+   "mean_reward": 0.22421875596046448,
+   "equiv_rate": 0.15625,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 8.7,
+   "train_s": 8.9,
+   "elapsed_min": 114.0
+  },
+  {
+   "step": 134,
+   "mean_reward": 0.21250000596046448,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 3,
+   "trained_seqs": 112,
+   "gen_s": 6.7,
+   "train_s": 7.9,
+   "elapsed_min": 114.3
+  },
+  {
+   "step": 135,
+   "mean_reward": 0.14218750596046448,
+   "equiv_rate": 0.0625,
+   "groups_with_signal": 8,
+   "trained_seqs": 128,
+   "gen_s": 7.5,
+   "train_s": 9.5,
+   "elapsed_min": 115.9
+  },
+  {
+   "step": 136,
+   "mean_reward": 0.28203126788139343,
+   "equiv_rate": 0.21875,
+   "groups_with_signal": 7,
+   "trained_seqs": 104,
+   "gen_s": 8.6,
+   "train_s": 8.0,
+   "elapsed_min": 116.7
+  },
+  {
+   "step": 137,
+   "mean_reward": 0.39765626192092896,
+   "equiv_rate": 0.3359375,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.2,
+   "train_s": 9.4,
+   "elapsed_min": 117.1
+  },
+  {
+   "step": 138,
+   "mean_reward": 0.25,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 6,
+   "trained_seqs": 104,
+   "gen_s": 8.9,
+   "train_s": 7.9,
+   "elapsed_min": 117.4
+  },
+  {
+   "step": 139,
+   "mean_reward": 0.19296875596046448,
+   "equiv_rate": 0.1171875,
+   "groups_with_signal": 10,
+   "trained_seqs": 128,
+   "gen_s": 9.2,
+   "train_s": 9.5,
+   "elapsed_min": 118.4
+  },
+  {
+   "step": 140,
+   "mean_reward": 0.1132812574505806,
+   "equiv_rate": 0.0390625,
+   "groups_with_signal": 9,
+   "trained_seqs": 128,
+   "gen_s": 8.6,
+   "train_s": 9.3,
+   "elapsed_min": 118.8
+  },
+  {
+   "step": 141,
+   "mean_reward": 0.32734376192092896,
+   "equiv_rate": 0.265625,
+   "groups_with_signal": 5,
+   "trained_seqs": 88,
+   "gen_s": 5.4,
+   "train_s": 6.0,
+   "elapsed_min": 119.1
+  },
+  {
+   "step": 142,
+   "mean_reward": 0.24843750894069672,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 9.9,
+   "train_s": 9.9,
+   "elapsed_min": 119.5
+  },
+  {
+   "step": 143,
+   "mean_reward": 0.2484375238418579,
+   "equiv_rate": 0.1796875,
+   "groups_with_signal": 10,
+   "trained_seqs": 120,
+   "gen_s": 8.4,
+   "train_s": 9.2,
+   "elapsed_min": 122.8
+  },
+  {
+   "step": 144,
+   "mean_reward": 0.34453123807907104,
+   "equiv_rate": 0.28125,
+   "groups_with_signal": 8,
+   "trained_seqs": 112,
+   "gen_s": 9.6,
+   "train_s": 8.9,
+   "elapsed_min": 123.5
+  },
+  {
+   "step": 145,
+   "mean_reward": 0.22734375298023224,
+   "equiv_rate": 0.1640625,
+   "groups_with_signal": 8,
+   "trained_seqs": 104,
+   "gen_s": 8.5,
+   "train_s": 7.6,
+   "elapsed_min": 125.9
+  },
+  {
+   "step": 146,
+   "mean_reward": 0.20624998211860657,
+   "equiv_rate": 0.1328125,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 9.5,
+   "train_s": 9.6,
+   "elapsed_min": 126.3
+  },
+  {
+   "step": 147,
+   "mean_reward": 0.17890626192092896,
+   "equiv_rate": 0.1015625,
+   "groups_with_signal": 8,
+   "trained_seqs": 128,
+   "gen_s": 9.1,
+   "train_s": 9.9,
+   "elapsed_min": 127.4
+  },
+  {
+   "step": 148,
+   "mean_reward": 0.3140625059604645,
+   "equiv_rate": 0.2421875,
+   "groups_with_signal": 6,
+   "trained_seqs": 112,
+   "gen_s": 8.7,
+   "train_s": 8.2,
+   "elapsed_min": 127.8
+  },
+  {
+   "step": 149,
+   "mean_reward": 0.21718749403953552,
+   "equiv_rate": 0.140625,
+   "groups_with_signal": 8,
+   "trained_seqs": 120,
+   "gen_s": 7.2,
+   "train_s": 8.9,
+   "elapsed_min": 128.3
+  },
+  {
+   "step": 150,
+   "mean_reward": 0.30156248807907104,
+   "equiv_rate": 0.2421875,
+   "groups_with_signal": 11,
+   "trained_seqs": 112,
+   "gen_s": 9.0,
+   "train_s": 9.0,
+   "elapsed_min": 129.2
+  }
+ ],
+ "val": [
+  {
+   "step": 0,
+   "val_equiv": 0.14
+  },
+  {
+   "step": 25,
+   "val_equiv": 0.12
+  },
+  {
+   "step": 50,
+   "val_equiv": 0.15
+  },
+  {
+   "step": 75,
+   "val_equiv": 0.15
+  },
+  {
+   "step": 100,
+   "val_equiv": 0.16
+  },
+  {
+   "step": 125,
+   "val_equiv": 0.14
+  },
+  {
+   "step": 150,
+   "val_equiv": 0.16
+  }
+ ]
+}

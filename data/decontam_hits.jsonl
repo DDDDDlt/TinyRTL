@@ -1,0 +1,275 @@
+{"id": "vt37", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt76", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob017_mux2to1v", "on": "code", "containment": 0.938}]}
+{"id": "vt107", "source": "vt_unverified", "top": "comparator2bit", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt243", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt369", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt578", "source": "vt_unverified", "top": "xor_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt1557", "source": "vt_unverified", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt1606", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.737}]}
+{"id": "vt2196", "source": "vt_unverified", "top": "nor_gate_level", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.583}]}
+{"id": "vt2753", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.519}]}
+{"id": "vt2810", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "vt2834", "source": "vt_unverified", "top": "half_adder", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt2839", "source": "vt_unverified", "top": "mux4_1", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "vt2895", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt4351", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "vt4516", "source": "vt_unverified", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.846}]}
+{"id": "vt4587", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "vt4636", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt4664", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.913}]}
+{"id": "vt4754", "source": "vt_unverified", "top": "mux_with_rising_edge_detector", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.597}]}
+{"id": "vt4786", "source": "vt_unverified", "top": "byte_reverse", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt4791", "source": "vt_unverified", "top": "swap_first_last_bytes", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt5127", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}, {"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt5160", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt5433", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "vt5563", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt5567", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "vt5587", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt5658", "source": "vt_unverified", "top": "adder4", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "vt5763", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "vt5913", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt5916", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt5986", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "vt6193", "source": "vt_unverified", "top": "multiplexer_and_detection", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "vt6619", "source": "vt_unverified", "top": "nand_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt6637", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt6693", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob085_shift4", "on": "code", "containment": 0.514}]}
+{"id": "vt6745", "source": "vt_unverified", "top": "add_sub_control", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt6755", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.733}]}
+{"id": "vt6879", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "vt6919", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.737}]}
+{"id": "vt7245", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt7496", "source": "vt_unverified", "top": "qadd", "matches": [{"task": "rtllm:fixed_point_substractor", "on": "code", "containment": 0.955}, {"task": "rtllm:fixed_point_adder", "on": "code", "containment": 0.993}]}
+{"id": "vt7534", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.597}]}
+{"id": "vt7582", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt7597", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.846}]}
+{"id": "vt7647", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "vt8323", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt8412", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.516}]}
+{"id": "vt8507", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt8510", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt8721", "source": "vt_unverified", "top": "mux2to1", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "vt8729", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt8780", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.561}]}
+{"id": "vt8990", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt8998", "source": "vt_unverified", "top": "nor_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt9120", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt9147", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.545}]}
+{"id": "vt9280", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob105_rotate100", "on": "code", "containment": 0.531}]}
+{"id": "vt9385", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt9417", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt9983", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.733}]}
+{"id": "vt10085", "source": "vt_unverified", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.533}]}
+{"id": "vt10239", "source": "vt", "top": "bitwise_and", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt10270", "source": "vt", "top": "full_adder", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "vt10272", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt10700", "source": "vt", "top": "adder_4bit", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt10825", "source": "vt", "top": "logic_module", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.579}]}
+{"id": "vt10879", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt11022", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt11201", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.517}]}
+{"id": "vt11371", "source": "vt", "top": "xor_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt11468", "source": "vt", "top": "mux6to1_pipeline", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "vt11616", "source": "vt", "top": "xor_8bit", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt11906", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "vt11920", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "vt12063", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt12084", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob033_ece241_2014_q1c", "on": "code", "containment": 0.587}]}
+{"id": "vt12278", "source": "vt", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt12310", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt12395", "source": "vt", "top": "and_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt12456", "source": "vt", "top": "nand_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt12485", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt12530", "source": "vt", "top": "or_gate_alwaysblock", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt12569", "source": "vt", "top": "parity_gen", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt12608", "source": "vt", "top": "three_to_one", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.526}]}
+{"id": "vt12664", "source": "vt", "top": "xor_system", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt12904", "source": "vt", "top": "adder_module", "matches": [{"task": "verilogeval:Prob046_dff8p", "on": "code", "containment": 0.524}]}
+{"id": "vt13177", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt13576", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}]}
+{"id": "vt13662", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt13686", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.733}]}
+{"id": "vt13922", "source": "vt", "top": "and8", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.545}]}
+{"id": "vt14065", "source": "vt", "top": "AND_gate", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "vt14135", "source": "vt", "top": "nand_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt14250", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt14367", "source": "vt", "top": "xor_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt14502", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt14638", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt14710", "source": "vt", "top": "mux_with_nor_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt14891", "source": "vt", "top": "mux_2to1", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "vt14929", "source": "vt", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "vt15037", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt15097", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.667}]}
+{"id": "vt15450", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt15943", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "vt15946", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt16115", "source": "vt", "top": "bitwise_or_logical_or_not_nor_and", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.509}]}
+{"id": "vt16189", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt16296", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt16405", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}]}
+{"id": "vt16407", "source": "vt", "top": "logic_circuit", "matches": [{"task": "verilogeval:Prob007_wire", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob008_m2014_q4h", "on": "code", "containment": 0.714}]}
+{"id": "vt16528", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob033_ece241_2014_q1c", "on": "code", "containment": 0.533}]}
+{"id": "vt16808", "source": "vt", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt16821", "source": "vt", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt16834", "source": "vt", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "vt16847", "source": "vt", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.846}]}
+{"id": "vt16849", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "vt16963", "source": "vt", "top": "f8_test", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob007_wire", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob008_m2014_q4h", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob002_m2014_q4i", "on": "code", "containment": 0.667}]}
+{"id": "vt17158", "source": "vt", "top": "and_or_xor", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "vt17167", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt17225", "source": "vt", "top": "mux_256to1", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt17866", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "vt17969", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt18311", "source": "vt", "top": "inverter", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "vt18414", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt18609", "source": "vt", "top": "max_value", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.526}]}
+{"id": "vt18703", "source": "vt", "top": "byte_reverse_mux_and", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt18935", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "vt19015", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "vt19144", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "vt19516", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "vt19539", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "vt19543", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.667}]}
+{"id": "vt19681", "source": "vt", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "vt19718", "source": "vt", "top": "compare", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt19772", "source": "vt", "top": "Test", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "vt20049", "source": "vt", "top": "nand_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "rc34", "source": "rtlcoder", "top": "AO222EHD", "matches": [{"task": "verilogeval:Prob007_wire", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob008_m2014_q4h", "on": "code", "containment": 0.714}]}
+{"id": "rc598", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc968", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "rc1062", "source": "rtlcoder", "top": "divider", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc1116", "source": "rtlcoder", "top": "mux2to1_behav", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc1279", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc1888", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc2563", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}]}
+{"id": "rc2896", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc2991", "source": "rtlcoder", "top": "add_sub_pipeline", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.5}]}
+{"id": "rc3045", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc3126", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc3425", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc3472", "source": "rtlcoder", "top": "decoder", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc3724", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.846}]}
+{"id": "rc3941", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc4590", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc4632", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc4779", "source": "rtlcoder", "top": "splitter", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.517}]}
+{"id": "rc4867", "source": "rtlcoder", "top": "multiplexer", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "rc5058", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc5532", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc5593", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc5750", "source": "rtlcoder", "top": "nor_pipeline", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc6333", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.545}]}
+{"id": "rc6496", "source": "rtlcoder", "top": "rotator", "matches": [{"task": "verilogeval:Prob105_rotate100", "on": "code", "containment": 0.531}]}
+{"id": "rc7263", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob027_fadd", "on": "code", "containment": 0.583}]}
+{"id": "rc7642", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc7698", "source": "rtlcoder", "top": "inverter", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "rc7706", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "rc8130", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc8829", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.636}]}
+{"id": "rc8992", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc9104", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.913}]}
+{"id": "rc9725", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "rc10231", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc10282", "source": "rtlcoder", "top": "zero", "matches": [{"task": "verilogeval:Prob001_zero", "on": "code", "containment": 0.667}]}
+{"id": "rc10288", "source": "rtlcoder", "top": "inverse", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.509}]}
+{"id": "rc10292", "source": "rtlcoder", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.846}]}
+{"id": "rc10665", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}]}
+{"id": "rc10681", "source": "rtlcoder", "top": "max_value", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.526}]}
+{"id": "rc11039", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "rc11061", "source": "rtlcoder", "top": "and8", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.545}]}
+{"id": "rc11192", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "rc11250", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc11416", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc11492", "source": "rtlcoder", "top": "adder_module", "matches": [{"task": "verilogeval:Prob046_dff8p", "on": "code", "containment": 0.524}]}
+{"id": "rc11776", "source": "rtlcoder", "top": "rotator", "matches": [{"task": "verilogeval:Prob105_rotate100", "on": "code", "containment": 0.52}]}
+{"id": "rc11938", "source": "rtlcoder", "top": "accumulator", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "rc12054", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc12118", "source": "rtlcoder", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc12186", "source": "rtlcoder", "top": "sum", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "rc12415", "source": "rtlcoder", "top": "adder", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc12555", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc12919", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob006_vectorr", "on": "code", "containment": 0.614}]}
+{"id": "rc13029", "source": "rtlcoder", "top": "or_gate_alwaysblock", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc13339", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "rc13394", "source": "rtlcoder", "top": "counter", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc13404", "source": "rtlcoder", "top": "xor_8bit", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "rc13495", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc13743", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "rc13780", "source": "rtlcoder", "top": "mux_2to1", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc13902", "source": "rtlcoder", "top": "not_gate_pipeline", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc14113", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "rc14139", "source": "rtlcoder", "top": "multiplexer", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc14147", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc14290", "source": "rtlcoder", "top": "final_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc14328", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc15192", "source": "rtlcoder", "top": "mux_pipeline", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc15252", "source": "rtlcoder", "top": "functional_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}, {"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc15259", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc15309", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.733}]}
+{"id": "rc15462", "source": "rtlcoder", "top": "mux_with_nor_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc15963", "source": "rtlcoder", "top": "mux_2to1_tb", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc16326", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc16349", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}, {"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc16393", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc16692", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc16812", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc17127", "source": "rtlcoder", "top": "NOT_gate", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.544}]}
+{"id": "rc17368", "source": "rtlcoder", "top": "and_enable", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc17431", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "rc17475", "source": "rtlcoder", "top": "three_to_one", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.526}]}
+{"id": "rc17536", "source": "rtlcoder", "top": "inverter", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "rc17601", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc17703", "source": "rtlcoder", "top": "byte_reverser_pipeline", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.689}]}
+{"id": "rc18258", "source": "rtlcoder", "top": "bcd_counter_and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc18261", "source": "rtlcoder", "top": "compare", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "rc18723", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "rc18790", "source": "rtlcoder", "top": "Test", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "rc18873", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.667}]}
+{"id": "rc19127", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob085_shift4", "on": "code", "containment": 0.514}]}
+{"id": "rc19183", "source": "rtlcoder", "top": "byte_reverse_mux_and", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc19320", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob022_mux2to1", "on": "code", "containment": 0.882}]}
+{"id": "rc19433", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "rc19493", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc19494", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc19508", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "rc19590", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.561}]}
+{"id": "rc19836", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc19916", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.586}]}
+{"id": "rc20297", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.558}]}
+{"id": "rc20316", "source": "rtlcoder", "top": "subtractor", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.545}]}
+{"id": "rc20325", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "rc20480", "source": "rtlcoder", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc20806", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.543}]}
+{"id": "rc21022", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.911}]}
+{"id": "rc21078", "source": "rtlcoder", "top": "second_level", "matches": [{"task": "verilogeval:Prob007_wire", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob008_m2014_q4h", "on": "code", "containment": 0.714}]}
+{"id": "rc21282", "source": "rtlcoder", "top": "adder", "matches": [{"task": "verilogeval:Prob027_fadd", "on": "code", "containment": 0.583}]}
+{"id": "rc21348", "source": "rtlcoder", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "rc21719", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob062_bugs_mux2", "on": "code", "containment": 0.515}]}
+{"id": "rc21871", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob004_vector2", "on": "code", "containment": 0.956}]}
+{"id": "rc22446", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc22661", "source": "rtlcoder", "top": "and_gate", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc22936", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.867}, {"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc23024", "source": "rtlcoder", "top": "adder", "matches": [{"task": "verilogeval:Prob033_ece241_2014_q1c", "on": "code", "containment": 0.587}]}
+{"id": "rc23359", "source": "rtlcoder", "top": "functional", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "rc23506", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc23629", "source": "rtlcoder", "top": "bitwise_or_logical_or_not_nor_and", "matches": [{"task": "verilogeval:Prob044_vectorgates", "on": "code", "containment": 0.509}]}
+{"id": "rc23792", "source": "rtlcoder", "top": "mux_256to1", "matches": [{"task": "verilogeval:Prob018_mux256to1", "on": "code", "containment": 0.522}]}
+{"id": "rc23832", "source": "rtlcoder", "top": "inverter", "matches": [{"task": "verilogeval:Prob005_notgate", "on": "code", "containment": 0.75}]}
+{"id": "rc24681", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "rc24795", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob076_always_case", "on": "code", "containment": 0.597}]}
+{"id": "rc25277", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc25281", "source": "rtlcoder", "top": "and_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc25293", "source": "rtlcoder", "top": "buffer", "matches": [{"task": "verilogeval:Prob007_wire", "on": "code", "containment": 0.714}, {"task": "verilogeval:Prob008_m2014_q4h", "on": "code", "containment": 0.714}]}
+{"id": "rc25511", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.5}]}
+{"id": "rc25868", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob051_gates4", "on": "code", "containment": 0.806}, {"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.935}]}
+{"id": "rc25902", "source": "rtlcoder", "top": "logic_module", "matches": [{"task": "verilogeval:Prob050_kmap1", "on": "code", "containment": 0.579}]}
+{"id": "rc26053", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob052_gates100", "on": "code", "containment": 0.516}]}
+{"id": "rc26061", "source": "rtlcoder", "top": "top_module", "matches": [{"task": "verilogeval:Prob015_vector1", "on": "code", "containment": 0.621}]}
+{"id": "rc26102", "source": "rtlcoder", "top": "adder_4bit", "matches": [{"task": "verilogeval:Prob014_andgate", "on": "code", "containment": 0.833}]}
+{"id": "rc26358", "source": "rtlcoder", "top": "parity_generator", "matches": [{"task": "verilogeval:Prob025_reduction", "on": "code", "containment": 0.538}]}
+{"id": "rc26524", "source": "rtlcoder", "top": "nor_gate", "matches": [{"task": "verilogeval:Prob011_norgate", "on": "code", "containment": 0.533}, {"task": "verilogeval:Prob012_xnorgate", "on": "code", "containment": 0.533}]}
+{"id": "cvtrain163260", "source": "codev_rl", "top": "ba_shift", "matches": [{"task": "rtllm:barrel_shifter", "on": "code", "containment": 0.696}]}
+{"id": "cvtrain116244", "source": "codev_rl", "top": "barrel_shifter_8bit", "matches": [{"task": "rtllm:barrel_shifter", "on": "code", "containment": 0.654}]}
+{"id": "cvtrain108309", "source": "codev_rl", "top": "top_module", "matches": [{"task": "verilogeval:Prob060_m2014_q4k", "on": "code", "containment": 0.793}]}

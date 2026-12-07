@@ -1,0 +1,23 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/q1v_unv/final",
+ "tag": "q1v_unv",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.12,
+ "pass_at_5": 0.1935483870967742,
+ "compile_rate": 0.8232258064516129,
+ "hit_token_cap_rate": 0.06580645161290323,
+ "mean_completion_tokens": 316.40645161290325,
+ "failure_classes": {
+  "mismatch": 539,
+  "pass": 93,
+  "compile_error": 54,
+  "empty": 51,
+  "wire_redeclared": 23,
+  "syntax_error": 9,
+  "timeout": 6
+ },
+ "generation_wall_s": 62.08784246444702
+}

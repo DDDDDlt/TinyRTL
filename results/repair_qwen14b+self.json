@@ -1,0 +1,24 @@
+{
+ "gen": "qwen14b",
+ "repairer": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+ "tag": "qwen14b+self",
+ "n_tasks": 155,
+ "pass_before": 0.3935483870967742,
+ "pass_after": 0.432258064516129,
+ "compile_fail_after": 0.07096774193548387,
+ "repair_calls": 53,
+ "rounds": [
+  {
+   "round": 0,
+   "not_compiling": 28
+  },
+  {
+   "round": 1,
+   "not_compiling": 13
+  },
+  {
+   "round": 2,
+   "not_compiling": 12
+  }
+ ]
+}

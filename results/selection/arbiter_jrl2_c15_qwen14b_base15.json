@@ -1,0 +1,61 @@
+{
+ "judge": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "small": "jrl2_c15",
+ "big": "qwen14b",
+ "top_m": 3,
+ "w_big": 2.0,
+ "judge_seconds": 25.9,
+ "judge_tokens": 249271,
+ "n_prompts": 546,
+ "rows": [
+  {
+   "pool": "s5",
+   "judge": "vote only",
+   "pass": 36.1,
+   "oracle": 40.0,
+   "judge_calls_per_task": 0.0
+  },
+  {
+   "pool": "s5",
+   "judge": "code",
+   "pass": 36.1,
+   "oracle": 40.0,
+   "judge_calls_per_task": 1.54
+  },
+  {
+   "pool": "s5b1",
+   "judge": "vote only",
+   "pass": 39.4,
+   "oracle": 52.3,
+   "judge_calls_per_task": 0.0
+  },
+  {
+   "pool": "s5b1",
+   "judge": "code",
+   "pass": 39.4,
+   "oracle": 52.3,
+   "judge_calls_per_task": 2.46
+  },
+  {
+   "pool": "s5b2",
+   "judge": "vote only",
+   "pass": 42.6,
+   "oracle": 52.9,
+   "judge_calls_per_task": 0.0
+  },
+  {
+   "pool": "s5b2",
+   "judge": "code",
+   "pass": 42.6,
+   "oracle": 52.9,
+   "judge_calls_per_task": 2.71
+  }
+ ],
+ "judge_accuracy": {
+  "code": {
+   "pairs_one_correct": 54,
+   "both_orders_agree": 1,
+   "agreed_and_right": 0
+  }
+ }
+}

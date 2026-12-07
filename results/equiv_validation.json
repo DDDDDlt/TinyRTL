@@ -1,0 +1,157 @@
+{
+ "n": 1550,
+ "confusion": {
+  "cand_compile_error|tb_fail": 459,
+  "cand_yosys_error|tb_fail": 10,
+  "equivalent|tb_fail": 9,
+  "equivalent|tb_pass": 385,
+  "not_equivalent|tb_fail": 576,
+  "not_equivalent|tb_pass": 6,
+  "port_mismatch|tb_fail": 33,
+  "port_mismatch|tb_pass": 2,
+  "unknown|tb_fail": 65,
+  "unknown|tb_pass": 5
+ },
+ "decided": 1480,
+ "agreement_on_decided": 0.9885135135135135,
+ "unknown_rate": 0.04516129032258065,
+ "median_seconds": 0.013,
+ "disagreements": [
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob034_dff8",
+   "i": 0,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob034_dff8",
+   "i": 1,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob034_dff8",
+   "i": 2,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob034_dff8",
+   "i": 4,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob074_ece241_2014_q4",
+   "i": 0,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob074_ece241_2014_q4",
+   "i": 1,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob074_ece241_2014_q4",
+   "i": 2,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob074_ece241_2014_q4",
+   "i": 3,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob074_ece241_2014_q4",
+   "i": 4,
+   "tb_pass": false,
+   "verdict": "equivalent",
+   "detail": "no difference within 20 cycles"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob078_dualedge",
+   "i": 3,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": "Warning: reg '\\q_next' is assigned in a continuous assignment at /tmp/tmp0z4e54h8/gate.sv:17.8-17.18.\nWarning: Async reset value `\\d' is not constant!\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob079_fsm3onehot",
+   "i": 0,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": " /tmp/tmp5742kfjo/gold.sv:12.10-12.63.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmp5742kfjo/gold.sv:13.10-13.53.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmp5742kfjo/gold.sv:14.10-14.39.\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob079_fsm3onehot",
+   "i": 1,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": " /tmp/tmpmx9kuh41/gold.sv:12.10-12.63.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpmx9kuh41/gold.sv:13.10-13.53.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpmx9kuh41/gold.sv:14.10-14.39.\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob079_fsm3onehot",
+   "i": 2,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": " /tmp/tmpg8108fvo/gold.sv:12.10-12.63.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpg8108fvo/gold.sv:13.10-13.53.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpg8108fvo/gold.sv:14.10-14.39.\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob079_fsm3onehot",
+   "i": 3,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": " /tmp/tmp1ppdxgf6/gold.sv:12.10-12.63.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmp1ppdxgf6/gold.sv:13.10-13.53.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmp1ppdxgf6/gold.sv:14.10-14.39.\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-14B-Instruct-AWQ",
+   "task_id": "Prob079_fsm3onehot",
+   "i": 4,
+   "tb_pass": true,
+   "verdict": "not_equivalent",
+   "detail": " /tmp/tmpm9dgnreb/gold.sv:12.10-12.63.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpm9dgnreb/gold.sv:13.10-13.53.\nWarning: reg '\\next_state' is assigned in a continuous assignment at /tmp/tmpm9dgnreb/gold.sv:14.10-14.39.\nERROR: Called with -verify and proof did fail!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-1.5B-Instruct",
+   "task_id": "Prob044_vectorgates",
+   "i": 1,
+   "tb_pass": true,
+   "verdict": "port_mismatch",
+   "detail": "ERROR: No matching port in gate module was found for \\out_or_logical!\n"
+  },
+  {
+   "model": "Qwen2.5-Coder-1.5B-Instruct",
+   "task_id": "Prob044_vectorgates",
+   "i": 3,
+   "tb_pass": true,
+   "verdict": "port_mismatch",
+   "detail": "ERROR: No matching port in gate module was found for \\out_or_logical!\n"
+  }
+ ]
+}

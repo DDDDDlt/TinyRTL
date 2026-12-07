@@ -1,0 +1,23 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/repair_c15/final",
+ "tag": "repair_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.3096774193548387,
+ "pass_at_5": 0.36129032258064514,
+ "compile_rate": 0.8851612903225806,
+ "hit_token_cap_rate": 0.01032258064516129,
+ "mean_completion_tokens": 227.81032258064516,
+ "failure_classes": {
+  "mismatch": 444,
+  "pass": 240,
+  "compile_error": 51,
+  "wire_redeclared": 25,
+  "empty": 8,
+  "syntax_error": 5,
+  "timeout": 2
+ },
+ "generation_wall_s": 110.41769337654114
+}

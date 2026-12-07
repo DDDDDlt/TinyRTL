@@ -1,0 +1,24 @@
+{
+ "gen": "joint_c15",
+ "repairer": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/joint_c15/final",
+ "tag": "joint_c15+self",
+ "n_tasks": 155,
+ "pass_before": 0.36129032258064514,
+ "pass_after": 0.36129032258064514,
+ "compile_fail_after": 0.01935483870967742,
+ "repair_calls": 20,
+ "rounds": [
+  {
+   "round": 0,
+   "not_compiling": 11
+  },
+  {
+   "round": 1,
+   "not_compiling": 5
+  },
+  {
+   "round": 2,
+   "not_compiling": 4
+  }
+ ]
+}

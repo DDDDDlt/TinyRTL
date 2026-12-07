@@ -1,0 +1,22 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/jrl2_c15/final",
+ "tag": "jrl2_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.36516129032258066,
+ "pass_at_5": 0.4,
+ "compile_rate": 0.9638709677419355,
+ "hit_token_cap_rate": 0.007741935483870968,
+ "mean_completion_tokens": 171.3341935483871,
+ "failure_classes": {
+  "mismatch": 458,
+  "pass": 283,
+  "compile_error": 16,
+  "empty": 6,
+  "timeout": 6,
+  "syntax_error": 6
+ },
+ "generation_wall_s": 41.14641189575195
+}

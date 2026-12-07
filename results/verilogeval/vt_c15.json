@@ -1,0 +1,24 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/vt_c15/final",
+ "tag": "vt_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.2696774193548387,
+ "pass_at_5": 0.36129032258064514,
+ "compile_rate": 0.8451612903225807,
+ "hit_token_cap_rate": 0.05548387096774193,
+ "mean_completion_tokens": 298.80645161290323,
+ "failure_classes": {
+  "mismatch": 445,
+  "pass": 209,
+  "compile_error": 50,
+  "empty": 43,
+  "syntax_error": 13,
+  "wire_redeclared": 9,
+  "unknown_module": 5,
+  "timeout": 1
+ },
+ "generation_wall_s": 75.78307890892029
+}

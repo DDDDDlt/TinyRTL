@@ -1,0 +1,24 @@
+{
+ "gen": "rc_c15",
+ "repairer": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+ "tag": "rc_c15+14b",
+ "n_tasks": 155,
+ "pass_before": 0.3032258064516129,
+ "pass_after": 0.32903225806451614,
+ "compile_fail_after": 0.025806451612903226,
+ "repair_calls": 27,
+ "rounds": [
+  {
+   "round": 0,
+   "not_compiling": 16
+  },
+  {
+   "round": 1,
+   "not_compiling": 7
+  },
+  {
+   "round": 2,
+   "not_compiling": 4
+  }
+ ]
+}

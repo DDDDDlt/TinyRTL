@@ -1,0 +1,83 @@
+{
+ "small": "jrl2_c15",
+ "big": "qwen14b",
+ "tasks": 155,
+ "rows": [
+  [
+   "oracle: any small sample",
+   40.0
+  ],
+  [
+   "oracle: any small or 14B sample 0",
+   52.3
+  ],
+  [
+   "small sample 0",
+   37.4
+  ],
+  [
+   "14B sample 0",
+   39.4
+  ],
+  [
+   "small: largest cluster",
+   36.1
+  ],
+  [
+   "loop today: small cluster, escalate (tau .6) -> 14B replaces",
+   38.7
+  ],
+  [
+   "escalate (tau .6) -> 14B joins the vote",
+   38.1
+  ],
+  [
+   "escalate (tau .8) -> 14B joins the vote",
+   38.7
+  ],
+  [
+   "always pool: small 5 + 14B 1, 14B weight 1.0",
+   38.7
+  ],
+  [
+   "always pool: small 5 + 14B 1, 14B weight 2.0",
+   39.4
+  ],
+  [
+   "always pool: small 5 + 14B 1, 14B weight 3.0",
+   40.6
+  ],
+  [
+   "always pool: small 5 + 14B 2, 14B weight 1.0",
+   39.4
+  ],
+  [
+   "always pool: small 5 + 14B 2, 14B weight 2.0",
+   42.6
+  ],
+  [
+   "always pool: small 5 + 14B 2, 14B weight 3.0",
+   40.6
+  ],
+  [
+   "always pool: small 5 + 14B 3, 14B weight 1.0",
+   39.4
+  ],
+  [
+   "always pool: small 5 + 14B 3, 14B weight 2.0",
+   40.6
+  ],
+  [
+   "always pool: small 5 + 14B 3, 14B weight 3.0",
+   41.9
+  ],
+  [
+   "escalate (tau .6) -> 14B x2 joins, weight 2",
+   38.7
+  ],
+  [
+   "escalate (tau .6) -> 14B x3 joins, weight 2",
+   38.7
+  ]
+ ]
+}

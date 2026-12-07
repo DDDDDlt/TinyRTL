@@ -1,0 +1,24 @@
+{
+ "model": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+ "tag": "qwen14b",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.39225806451612905,
+ "pass_at_5": 0.432258064516129,
+ "compile_rate": 0.8167741935483871,
+ "hit_token_cap_rate": 0.0,
+ "mean_completion_tokens": 169.94193548387096,
+ "failure_classes": {
+  "mismatch": 328,
+  "pass": 304,
+  "wire_redeclared": 93,
+  "explicit_cast": 24,
+  "syntax_error": 14,
+  "compile_error": 10,
+  "no_sensitivity": 1,
+  "timeout": 1
+ },
+ "generation_wall_s": 172.50565719604492
+}

@@ -1,0 +1,23 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/grpo2_c15/final",
+ "tag": "grpo2_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.3832258064516129,
+ "pass_at_5": 0.4064516129032258,
+ "compile_rate": 0.9406451612903226,
+ "hit_token_cap_rate": 0.0064516129032258064,
+ "mean_completion_tokens": 171.50709677419354,
+ "failure_classes": {
+  "mismatch": 431,
+  "pass": 297,
+  "compile_error": 31,
+  "syntax_error": 9,
+  "empty": 5,
+  "zero_width": 1,
+  "timeout": 1
+ },
+ "generation_wall_s": 50.88823699951172
+}

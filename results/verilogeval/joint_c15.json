@@ -1,0 +1,24 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/joint_c15/final",
+ "tag": "joint_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.37548387096774194,
+ "pass_at_5": 0.4,
+ "compile_rate": 0.9135483870967742,
+ "hit_token_cap_rate": 0.023225806451612905,
+ "mean_completion_tokens": 228.38064516129032,
+ "failure_classes": {
+  "mismatch": 416,
+  "pass": 291,
+  "compile_error": 32,
+  "empty": 18,
+  "syntax_error": 10,
+  "wire_redeclared": 6,
+  "timeout": 1,
+  "no_sensitivity": 1
+ },
+ "generation_wall_s": 67.44410991668701
+}

@@ -1,0 +1,24 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/vt_q06/final",
+ "tag": "vt_q06",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.19612903225806452,
+ "pass_at_5": 0.25161290322580643,
+ "compile_rate": 0.7819354838709678,
+ "hit_token_cap_rate": 0.07870967741935483,
+ "mean_completion_tokens": 307.34967741935486,
+ "failure_classes": {
+  "mismatch": 451,
+  "pass": 152,
+  "empty": 61,
+  "compile_error": 57,
+  "wire_redeclared": 31,
+  "syntax_error": 15,
+  "unknown_module": 5,
+  "timeout": 3
+ },
+ "generation_wall_s": 99.7382481098175
+}

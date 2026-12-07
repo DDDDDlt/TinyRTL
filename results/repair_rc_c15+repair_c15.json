@@ -1,0 +1,24 @@
+{
+ "gen": "rc_c15",
+ "repairer": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/repair_c15/final",
+ "tag": "rc_c15+repair_c15",
+ "n_tasks": 155,
+ "pass_before": 0.3032258064516129,
+ "pass_after": 0.3225806451612903,
+ "compile_fail_after": 0.03225806451612903,
+ "repair_calls": 29,
+ "rounds": [
+  {
+   "round": 0,
+   "not_compiling": 16
+  },
+  {
+   "round": 1,
+   "not_compiling": 7
+  },
+  {
+   "round": 2,
+   "not_compiling": 6
+  }
+ ]
+}

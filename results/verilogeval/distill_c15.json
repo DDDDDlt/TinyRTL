@@ -1,0 +1,24 @@
+{
+ "model": "/home/liangtaodai/dailt_workplace/AI_sys_proj/tinyrtl/runs/distill_c15/final",
+ "tag": "distill_c15",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.3767741935483871,
+ "pass_at_5": 0.44516129032258067,
+ "compile_rate": 0.9070967741935484,
+ "hit_token_cap_rate": 0.01032258064516129,
+ "mean_completion_tokens": 209.1058064516129,
+ "failure_classes": {
+  "mismatch": 409,
+  "pass": 292,
+  "compile_error": 36,
+  "syntax_error": 24,
+  "empty": 8,
+  "zero_width": 3,
+  "timeout": 2,
+  "wire_redeclared": 1
+ },
+ "generation_wall_s": 161.91199445724487
+}

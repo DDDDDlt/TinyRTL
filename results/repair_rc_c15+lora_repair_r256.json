@@ -1,0 +1,24 @@
+{
+ "gen": "rc_c15",
+ "repairer": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "tag": "rc_c15+lora_repair_r256",
+ "n_tasks": 155,
+ "pass_before": 0.3032258064516129,
+ "pass_after": 0.3225806451612903,
+ "compile_fail_after": 0.01935483870967742,
+ "repair_calls": 24,
+ "rounds": [
+  {
+   "round": 0,
+   "not_compiling": 16
+  },
+  {
+   "round": 1,
+   "not_compiling": 5
+  },
+  {
+   "round": 2,
+   "not_compiling": 3
+  }
+ ]
+}

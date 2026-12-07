@@ -1,0 +1,24 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "tag": "gptoss20b_low",
+ "backend": "vllm",
+ "n_tasks": 155,
+ "n_samples": 5,
+ "temperature": 0.2,
+ "pass_at_1": 0.6477419354838709,
+ "pass_at_5": 0.7548387096774194,
+ "compile_rate": 0.9419354838709677,
+ "hit_token_cap_rate": 0.0025806451612903226,
+ "mean_completion_tokens": 439.72129032258067,
+ "failure_classes": {
+  "pass": 502,
+  "mismatch": 228,
+  "syntax_error": 16,
+  "compile_error": 11,
+  "wire_redeclared": 9,
+  "explicit_cast": 6,
+  "empty": 2,
+  "no_sensitivity": 1
+ },
+ "generation_wall_s": 180.42718935012817
+}
