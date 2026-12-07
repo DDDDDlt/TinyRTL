@@ -8,9 +8,11 @@ and groups candidates at inference time.
 
 CS 6501 AI Systems, Fall 2026, Team 11 (Liangtao Dai).
 
+**Final report: [TinyRTL_Final_Report.pdf](TinyRTL_Final_Report.pdf)**
+
 | | |
 |---|---|
-| Final report | [`docs/TinyRTL_Final_Report.pdf`](docs/TinyRTL_Final_Report.pdf) |
+| **Final report** | [**`TinyRTL_Final_Report.pdf`**](TinyRTL_Final_Report.pdf) |
 | Presentation slides | [`docs/slides/Team11_LiangtaoDai_TinyRTL.pdf`](docs/slides/Team11_LiangtaoDai_TinyRTL.pdf) |
 | Model checkpoint (final 1.5B, BF16) | [huggingface.co/liangtaodai03/TinyRTL-1.5B](https://huggingface.co/liangtaodai03/TinyRTL-1.5B) |
 | Lab notebook (every experiment, in order) | [`docs/RESULTS.md`](docs/RESULTS.md) |
@@ -82,6 +84,7 @@ The baseline used a third engine just for repair. Removing it is where the +19% 
 
 ```
 tinyrtl/
+├── TinyRTL_Final_Report.pdf   # the final report
 ├── equiv.py            # bounded formal equivalence checker (Yosys miter + SAT, 20 cycles from all-zero state)
 ├── cex.py              # extracts the distinguishing input sequence (counterexample) from the checker
 ├── prompts.py          # the single prompt template used for training and evaluation
@@ -92,7 +95,7 @@ tinyrtl/
 ├── runs/*/train_log.json   # training curves (checkpoints themselves are not in git)
 ├── data/stats.json     # dataset filter statistics and decontamination hits (the datasets are rebuilt by script)
 ├── demo/               # small terminal demo (spec, testbench, wrapper scripts)
-└── docs/               # final report, slides, lab notebook, demo videos
+└── docs/               # slides, lab notebook, technical summary, demo videos
 ```
 
 ---
