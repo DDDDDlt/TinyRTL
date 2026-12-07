@@ -12,7 +12,7 @@ CS 6501 AI Systems, Fall 2026, Team 11 (Liangtao Dai).
 |---|---|
 | Final report | [`docs/TinyRTL_Final_Report.pdf`](docs/TinyRTL_Final_Report.pdf) |
 | Presentation slides | [`docs/slides/Team11_LiangtaoDai_TinyRTL.pdf`](docs/slides/Team11_LiangtaoDai_TinyRTL.pdf) |
-| Model checkpoint | Hugging Face: *link to be added* |
+| Model checkpoint (final 1.5B, BF16) | [huggingface.co/liangtaodai03/TinyRTL-1.5B](https://huggingface.co/liangtaodai03/TinyRTL-1.5B) |
 | Lab notebook (every experiment, in order) | [`docs/RESULTS.md`](docs/RESULTS.md) |
 | Technical summary (markdown) | [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
 
@@ -217,7 +217,8 @@ Notes on serving:
 | one task traced step by step (Prob061 example) | `demo_trace.py` | `results/demo/` |
 | slide schematics (Yosys → SVG) | `slide_schematics.py` | `docs/slides/img/*.svg` |
 
-Model checkpoints and full run logs are not in this repository because of their size. The `queue_*.sh` scripts
+Model checkpoints and full run logs are not in this repository because of their size; the final small model is on
+[Hugging Face](https://huggingface.co/liangtaodai03/TinyRTL-1.5B). The `queue_*.sh` scripts
 record the exact command sequences we ran and assume the conda environment names above.
 
 ---
