@@ -95,7 +95,7 @@ tinyrtl/
 ├── runs/*/train_log.json   # training curves (checkpoints themselves are not in git)
 ├── data/stats.json     # dataset filter statistics and decontamination hits (the datasets are rebuilt by script)
 ├── demo/               # small terminal demo (spec, testbench, wrapper scripts)
-└── docs/               # slides, lab notebook, technical summary, demo videos
+└── docs/               # slides, report LaTeX source (report_source/), lab notebook, technical summary, demo videos
 ```
 
 ---

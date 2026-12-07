@@ -1,0 +1,224 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,tabularx,array,graphicx}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={TinyRTL: Small Models for RTL Generation on One GPU},pdfauthor={Liangtao Dai}}
+\title{TinyRTL: Small Models for RTL Generation on One GPU}
+\author{Liangtao Dai \\ University of Virginia \\ \texttt{kvf4sf@virginia.edu} \\ CS 6501 AI Systems, Team 11 \\ Fall 2026}
+\iclrfinalcopy
+\begin{document}
+\maketitle
+\lhead{CS 6501 AI Systems, Final Project Report}
+\noindent\textbf{Source code:} \url{https://github.com/DDDDDlt/TinyRTL.git}\par
+\noindent\textbf{Model checkpoint:} \url{https://huggingface.co/liangtaodai03/TinyRTL-1.5B}\par
+\medskip
+
+\begin{abstract}
+TinyRTL generates Verilog from English specifications using a trained 1.5B model and a 14B helper on one RTX 4090. A bounded checker groups candidates by behavior, and the larger model helps when agreement is low. Training raises the small model's VerilogEval pass@1 from 11.9\% to 38.3\%, close to the 14B model's 39.2\%. Removing a separate repair model raises system throughput from 105.2 to 125.6 tasks per minute. A different setting adds a short-answer judge and raises system pass rate from 40.0\% to 43.2\% at 104.5 tasks per minute. On RTLLM, both settings pass 48.8\%, versus 51.2\% for the original system. The results show why model training, routing, and GPU serving need to be designed together.
+
+\end{abstract}
+\section{Introduction}
+RTL, or register-transfer-level code, describes a digital circuit. Verilog is a common language for writing it. An RTL assistant must do more than produce code that looks reasonable: the code must compile and implement the required behavior. A useful system therefore needs a loop that writes code, checks it, and repairs errors.
+
+Running a large model at every step uses GPU memory and time. Our question is whether a small model can do most of this work while a larger model handles difficult cases. We also ask how many separate models should share one GPU. A dedicated model for each role may improve that role, but the extra weights and serving engines can slow down the whole system.
+
+We study the full local workflow: training, routing, selection, and GPU memory sharing. We compare individual models and the complete system, measuring accuracy, throughput, and GPU memory use. Figure~\ref{fig:overview} gives an overview of the system.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/overview.pdf}
+\caption{TinyRTL overview. Top: training, done once. Bottom: the steps for each task. ``Enough agreement'' means at least three of the five versions behave the same in the fast setting, and all five in the accurate setting. If not, the 14B helper writes more versions. In the accurate setting it also judges which group to return. The benchmark testbench is used only for final scoring.}
+\label{fig:overview}
+\end{figure}
+
+
+\section{Task and evaluation setup}
+The input is an English specification and the required module interface. The output is one Verilog design. A task passes when the benchmark testbench accepts that design. Compilation checks syntax; the testbench checks behavior.
+
+We use VerilogEval v2 specification-to-RTL tasks and RTLLM. These benchmarks provide specifications, reference designs, and testbenches \citep{verilogeval,rtllm}. We keep 155 VerilogEval tasks and 43 RTLLM tasks whose reference designs pass in our Icarus Verilog 12 setup. The same task sets and simulator are used throughout our comparisons.
+
+Training uses separate RTL datasets. We develop the serving settings on VerilogEval and check them on RTLLM.
+
+Individual-model results use five samples per task at temperature 0.2. The reported pass@1 is the average single-sample success rate across these samples. Full-system results grade the one final answer selected by the loop.
+
+All serving experiments use one RTX 4090 with 24 GB of GPU memory. The main throughput comparison keeps 32 tasks in flight. Throughput means completed tasks per minute, including failed tasks. Benchmark simulation is included in the measured loop, but its results are used only for final scoring, never to guide selection or repair.
+
+\section{Training the small model}
+\subsection{Models and data}
+The small model is Qwen2.5-Coder-1.5B-Instruct. The helper is Qwen2.5-Coder-14B-Instruct with AWQ 4-bit weights \citep{qwen,awq}. The small model uses bfloat16 weights. The teacher, gpt-oss-20b, is used to prepare training answers and is not loaded in the final serving system \citep{gptoss}. All inference is local.
+
+The training pool contains 28,171 specification/reference pairs: 15,755 from RTLCoder, 9,336 from VeriThoughts, and 3,080 from CodeV-R1 \citep{rtlcoder,verithoughts,codev}. We reserve the CodeV-R1 pool for reinforcement learning, with 100 examples for validation. A 10-gram overlap filter removes training examples that match either benchmark.
+
+\subsection{A bounded checker}
+The training examples have reference code, but generally no testbench. We therefore implement a checker using Yosys and its SAT solver. It gives both designs the same inputs and searches for a difference in their outputs over 20 cycles, starting from an all-zero register state. A difference means the candidate fails the check. No difference means it passes this bounded check. A timeout or unsupported case is recorded separately.
+
+The checker covers the first 20 cycles from the zero state. On 1,550 VerilogEval samples, the checker agrees with the benchmark testbench on 98.9\% of cases where it reaches a decision; 4.5\% of all cases are undecided.
+
+\subsection{Supervised fine-tuning and reinforcement learning}
+We first ask the teacher to answer the training specifications. Of 12,531 answers that pass the checker, 11,589 remain after excluding the reserved reinforcement-learning pool. We fine-tune all weights of the 1.5B model on these answers for three epochs, using 8-bit AdamW to save optimizer memory.
+
+Supervised fine-tuning uses teacher forcing on the prompt and teacher answer. A causal mask hides future tokens. We compute next-token cross-entropy only on answer tokens and backpropagate the loss.
+
+Next, we use a GRPO-style training loop. For each prompt, the current model generates eight answers. An answer that passes bounded equivalence receives reward 1.0. Selected cases that compile but fail the behavioral check receive 0.1; compilation failures and undecided checks receive 0. Answers are compared with others in the same group, and training increases the probability of answers with higher relative reward \citep{grpo}. Our implementation updates the current policy directly, without a KL penalty.
+
+The final run uses 150 steps, 16 prompts per step, and eight answers per prompt, giving 19,200 rollouts. LoRA rank 64 keeps training and the vLLM rollout engine within one GPU. We apply LoRA to attention and feed-forward projections, then merge the trained updates into the model for serving \citep{lora}. The merged model is served as a regular 1.5B model and is released on Hugging Face.
+
+We also compared training-data choices. With 4,858 identical code answers, using the original RTLCoder specifications instead of rewritten specifications improved the 0.5B model by 8.5 points. At matched size and length, verified and unverified examples performed similarly. The wording of the specification mattered more in this comparison.
+
+Table 1 shows the standalone model results. Most of the VerilogEval improvement comes from supervised training. Reinforcement learning adds only 0.6 percentage points there, while its observed RTLLM improvement is larger. The small model remains well below the 14B model on RTLLM.
+
+\begin{table}[htbp]
+\caption{Average single-sample success rates, estimated from five samples per task. These are model results before the full selection and repair loop.}
+\label{tab:1}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Model} & \textbf{VerilogEval (\%)} & \textbf{RTLLM (\%)} \\
+\midrule
+Original 1.5B model & 11.9 & 14.0 \\
+After supervised fine-tuning & 37.7 & 34.9 \\
+After reinforcement learning & 38.3 & 43.7 \\
+14B AWQ model, no task fine-tuning & 39.2 & 54.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Inference and implementation}
+\subsection{Generate, group, and ask for help}
+For each task, the small model produces five candidates. Icarus checks whether each candidate compiles. The bounded checker then compares compiling candidates with one another and groups those for which it finds no behavioral difference. During inference, it compares the generated candidates with one another.
+
+We define agreement as the size of the largest group divided by five. Higher agreement means the model produces the same behavior more often. The system has two final settings:
+
+\textbf{Fast setting.} If fewer than three of the five candidates agree, the 14B model generates one replacement answer. Otherwise, the system selects a candidate from the largest small-model group. This setting has no judge.
+
+\textbf{Accurate setting.} If all five candidates agree, the system returns a representative. Otherwise, the 14B generates two more candidates. We regroup the pool, give each 14B candidate twice the voting weight of a small-model candidate, and keep representatives of the top three groups. The 14B compares them in pairs using the specification and their code.
+
+Each pair is shown in both A/B orders. A preference counts only when both orders select the same design. The design with the most consistent wins is selected; ties follow the weighted group ranking. The judge is asked for only an answer label, with an eight-token output cap. With three groups, this requires at most six judge calls. The calls reuse the 14B engine.
+
+Finally, if the selected design does not compile, the small model receives the specification, code, and compiler errors and attempts up to three repairs. Repair uses compiler errors as feedback. The benchmark testbench scores the final candidate.
+
+\subsection{Two vLLM services on one GPU}
+We serve both models with vLLM 0.8.5 on the same RTX 4090 \citep{vllm}. Each model runs in its own server process, with its own weights and KV cache in GPU memory. The small-model endpoint handles generation and compile repair. The large-model endpoint handles escalation and judging. The Python controller sends requests to the endpoint needed for the current step.
+
+The 1.5B model uses BF16 weights, which take about 3 GB. The 14B model uses AWQ 4-bit weights, which take about 9.4 GB in our setup. A BF16 14B model would need about 28 GB for weights alone. Four-bit quantization makes room for both models, their KV caches, and runtime buffers on the 24 GB card. Only the helper is quantized; the small model stays in BF16.
+
+\begin{table}[htbp]
+\caption{Both services stay resident on the same GPU. The memory column counts model weights; vLLM also allocates KV cache and runtime buffers.}
+\label{tab:2}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{1.1in}p{.8in}p{.85in}X@{}}
+\toprule
+\textbf{Service} & \textbf{Precision} & \textbf{Weight memory} & \textbf{Work} \\
+\midrule
+1.5B, port 8001 & BF16 & About 3 GB & Generate and repair \\
+14B, port 8003 & AWQ 4-bit & About 9.4 GB & Generate and judge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+We set a memory budget for each vLLM server and start the small server first. The two-engine launch script uses 0.27 for the small server and a cumulative budget of 0.94 when starting the helper. In this vLLM 0.8.5 setup, the second value includes memory already held by the first server. The helper uses the \texttt{awq\_marlin} backend. Both services use a 4,096-token maximum sequence length and prefix caching; the helper allows up to 32 active sequences. Each service batches its own requests, and both processes share the card through the GPU runtime.
+
+The original baseline loads three engines: the generator, a separate 1.5B repair model, and the 14B helper. The final system uses the generator for occasional repairs and removes the repair engine. This frees GPU memory and reduces serving overhead. Both remaining models stay loaded between calls, so escalation needs no model reload.
+
+\subsection{CPU work and profiling}
+CPU workers compile candidates with Icarus Verilog, group them with Yosys and SAT, and run the final testbench. GPU engines generate the model outputs. The controller keeps several tasks in flight, allowing CPU work for one task to overlap with generation for another.
+
+The profiler records time for each stage and samples GPU utilization every 100 ms. With one task at a time, the baseline completes 19.1 tasks per minute at 68\% mean GPU utilization. With 32 tasks in flight, it reaches 105.2 tasks per minute and 96\% utilization. Batching raises throughput about 5.5 times, while requests spend longer in the system.
+
+\section{Main system results}
+Table 3 compares the original baseline with the two final settings on the same 24 GB GPU. Our baseline is the earlier three-engine system with the same generator and helper plus a separate repair model.
+
+\begin{table}[htbp]
+\caption{Full-loop results. Throughput is measured on VerilogEval with 32 tasks in flight. RTLLM throughput is not compared because the 43-task run is strongly affected by a few slow tasks.}
+\label{tab:3}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{System} & \textbf{VerilogEval (\%)} & \textbf{Tasks/min} & \textbf{RTLLM (\%)} \\
+\midrule
+Baseline: 3 engines & 40.0 & 105.2 & 51.2 \\
+Fast: 2 engines & 41.3 & 125.6 & 48.8 \\
+Accurate: 2 engines + judge & 43.2 & 104.5 & 48.8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The fast setting improves throughput by 19.4\%. Its VerilogEval pass rate is 1.3 percentage points higher than the baseline, a difference of two tasks. The accurate setting improves pass rate by 3.2 percentage points, or five tasks, with nearly the baseline's throughput. The 19\% speed gain and the 3.2-point accuracy gain belong to different settings.
+
+Multiplying pass fraction by throughput gives about 42.1, 51.9, and 45.1 passing tasks per minute for the baseline, fast, and accurate settings. We compute these values from the pass rates and throughput in Table 3. The fast setting gives the highest observed rate of passing tasks; the accurate setting gives the highest chance that a particular task passes.
+
+RTLLM gives a less favorable result. Both final settings pass 21 of 43 tasks, while the baseline passes 22. Adding the judge does not improve this benchmark. The difference is one task out of 43.
+
+\subsection{Smaller memory budgets}
+We also restrict the serving memory allocations on the same RTX 4090 to approximate smaller GPU budgets. Under the nominal 16 GB setup, the final two-engine system runs at 93.7 tasks per minute and 40.0\% pass rate without the judge. With the judge, it reaches 43.2\% at 79.9 tasks per minute. The three-engine baseline cannot start under this allocation.
+
+We emulate this budget by reducing vLLM memory allocations on the 24 GB card. We also tried unscaled FP8 KV caches; accuracy degraded sharply, so this was not used in the final settings.
+
+\section{What worked and what did not}
+\begin{figure}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Group} & \textbf{Versions} & \textbf{Main line of code} \\
+\midrule
+A (fails) & 3 from the small model & \texttt{if (E) Q <= R; else Q <= w;} \\
+B (fails) & 2 from the small model & \texttt{if (E) Q <= R;} \\
+C (passes) & 2 from the 14B helper & \texttt{if (L) Q <= R; else if (E) Q <= w;} \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\includegraphics[width=0.68\linewidth]{figures/prob061_pick.pdf}\\[2pt]
+(a) Group C, chosen by the judge: two multiplexers, and load has priority.
+
+\vspace{6pt}
+\includegraphics[width=0.68\linewidth]{figures/prob061_majority.pdf}\\[2pt]
+(b) Group A, the small-model majority: input L is not connected.
+\caption{VerilogEval Prob061, one stage of a shift register: if $L=1$, load $R$; else if $E=1$, shift in $w$; else keep the value. The small model's five versions form groups A and B, and both ignore $L$. The judge prefers C over A and over B, and C passes the testbench. A majority vote over the small model's versions would return A. The circuits are drawn by Yosys from the generated code.}
+\label{fig:prob061}
+\end{figure}
+
+\subsection{Saving memory can still cost throughput}
+We tried serving generation and repair as LoRA adapters on a shared base. At rank 256, the extracted adapters kept approximately the same standalone accuracy. The arrangement freed enough memory to grow the 14B KV cache from about 6.7K to 26.2K tokens. However, throughput fell from 105.2 to 74.6 tasks per minute. Making the generator the plain base and using an adapter only for repair improved this to 83.4.
+
+The small generator handles most requests. Runtime adapter work on this busy path costs more than the extra helper cache saves under this workload. We therefore keep the final generator as a plain model with its training updates merged into the weights.
+
+\subsection{Training changes system load}
+We trained one model on both generation and repair examples. Its VerilogEval model score changed little, but its answers became 33\% longer and escalation rose from 18\% to 26\%. The two-engine loop slowed to 92.1 tasks per minute, below the three-engine baseline.
+
+Adding a length penalty during reinforcement learning shortened outputs and restored escalation to about 18\%. Throughput rose to 131.6-137.8 tasks per minute. Yet this model's full-loop RTLLM pass rate was only 39.5\%, versus 48.8\% for the final generator. On some failed RTLLM tasks, all five candidates agreed on the same wrong behavior, so the helper was never called. We therefore keep the original reinforced generator in the final system.
+
+\subsection{Choosing the answer is a major source of errors}
+In an offline study using the length-trained model, the first small-model candidate passed 37.4\% of VerilogEval tasks. Selecting its largest behavior group passed only 36.1\%. An ideal selector that could recognize a correct answer among five small-model candidates and one 14B candidate would pass 52.3\%. Here, the test labels show that the candidate pool contains correct answers that voting misses.
+
+We tested several judge inputs. Among comparisons with exactly one passing design, the 14B judge using code chose correctly on 24 of 28 pairs where both presentation orders agreed. A judge using counterexample tables chose correctly on 17 of 29 such pairs. These counts cover pairs with one correct design and a consistent judge choice. The tested 1.5B judges gave consistent choices on only one of 54 pairs, showing strong position bias in this setup.
+
+Long reasoning also made judging expensive: one configuration reached 44.5\% pass rate but only 50.6 tasks per minute. Short answers made judging affordable. The final accurate setting combines a higher escalation threshold with this short-answer judge.
+
+\subsection{Agreement can reinforce mistakes}
+Test-time training on self-consistent pseudo-labels reached 39.4\%, below the 40.0\% from voting over the same 16-sample pool without training. Of 144 tasks assigned a pseudo-label, 82 labels were wrong. Training toward them reinforced existing errors.
+
+For example, VerilogEval Prob061 describes a shift-register stage where load signal L has priority over shift enable E (Figure~\ref{fig:prob061}). The small-model groups ignored L, while the 14B group implemented the required behavior. The judge selected the 14B group. This illustrates why several matching answers can still be wrong.
+
+
+\section{Discussion and next steps}
+The hardest remaining problem is detecting a shared mistake. Five candidates can agree because the model has learned the wrong behavior. RTLLM exposes this clearly: agreement stays high on some failed tasks, so the larger model is never called. We would next train a better routing signal and use counterexamples to guide code repair.
+
+The checker covers 20 cycles from a zero initial state. Longer checks and explicit reset assumptions would cover more sequential behavior. The main system results are single runs on 155 and 43 tasks; repeated runs and larger task sets would give a clearer comparison. We would also test physical smaller-memory GPUs and bursty request arrivals.
+
+\section{Conclusion and implications for serverless AI}
+TinyRTL shows that training a small model and simplifying the serving loop can improve local RTL generation under a fixed GPU budget. The final fast setting improves throughput about 19\% after removing a separate repair engine. A separate judge-based setting improves VerilogEval pass rate by 3.2 points at roughly the original throughput. The judge gain does not transfer to RTLLM, and the more aggressively optimized multi-task model loses accuracy there.
+
+For serverless AI, these results suggest keeping a small model ready for routine work and sharing a larger helper across difficult requests. Model count, output length, and routing frequency all affect capacity. Training and serving policy should be evaluated together. Our current system keeps both models resident. The next deployment step is to measure how loading, idle time, and request bursts change this tradeoff.
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\end{document}

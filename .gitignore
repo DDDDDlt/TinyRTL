@@ -29,3 +29,6 @@ docs/slides/QA_notes_zh.md
 docs/slides/preview_all_pages.png
 docs/slides/img/*.png
 docs/*.zip
+
+# compiled report (the copy at the repo root is the one to read)
+docs/report_source/TinyRTL_Final_Report.pdf
